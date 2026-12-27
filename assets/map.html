@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- literature-map:generated -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Literature Map</title>
+<style>
+/* map.css */
+</style>
+</head>
+<body data-standalone>
+<div id="literature-map">
+<header class="mast">
+ <div class="brand">
+  <svg class="full-only" width="43" height="43" viewBox="0 0 44 44" aria-hidden="true">
+   <g stroke="var(--foreground)" stroke-width="1.4" fill="none"><path d="M6 16 L19 6 37 15 30 36 10 33 6 16 23 21 37 15 M10 33 L23 21 19 6 M30 36 L23 21"/></g>
+   <g fill="var(--foreground)"><circle cx="19" cy="6" r="3"/><circle cx="37" cy="15" r="4"/><circle cx="10" cy="33" r="3"/></g>
+   <circle fill="var(--tint1)" cx="23" cy="21" r="7.5"/><circle fill="var(--tint3)" cx="6" cy="16" r="4.5"/><circle fill="var(--tint2)" cx="30" cy="36" r="4.5"/>
+  </svg>
+  <div><h2 class="title">Literature Map</h2><div class="wordmark full-only">LITERATURE &nbsp; MAP</div></div>
+ </div>
+ <div class="counter text-small text-muted tabular-nums"></div>
+ <div class="search full-only">
+  <svg class="spy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+  <input class="form-control" type="search" aria-label="Search by author, title or keyword" placeholder="Search papers" autocomplete="off">
+  <div class="results" hidden></div>
+ </div>
+</header>
+<div class="workspace">
+ <div class="field">
+  <svg class="surface" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Literature map. Drag the background to pan or a node to move it. Select a node to read notes or a line to inspect a connection.">
+   <g class="paths"></g><g class="highlight"></g><g class="hits"></g><g class="points"></g><g class="labels"></g>
+  </svg>
+  <details class="scopeInfo full-only">
+    <summary class="cursor-interaction">ⓘ How to read the map</summary>
+    <p>Drag the background to pan or a circle to move it. Scroll or pinch to zoom. Click a circle to read the notes or a line to see the evidence. Press Esc to go back or / to search.</p>
+    <p>Colour indicates the topic. Circle size shows importance to your question on a scale of 1 to 5. The layout groups connected papers together. Distance has no numerical meaning.</p>
+    <p>A solid arrow points from the citing paper to the paper it cites. A dashed line marks a thematic link. A pair can have both. Use the filters below to see each type separately.</p>
+    <p>Open Summaries to read by topic. Only documented links appear here. Papers without a line between them may still be related.</p>
+  </details>
+  <button type="button" class="btn returnlayout" hidden>Reset layout</button>
+  <div class="hovercard" hidden></div>
+  <div class="infobox full-only text-small text-muted">Drag to move · Scroll to zoom · Click a circle for notes or a line for evidence</div>
+  <div class="navbox">
+   <button class="btn less" type="button" aria-label="Zoom out" data-tooltip="Zoom out"><svg class="spin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10H16"/></svg></button>
+   <span class="scale tabular-nums text-small"></span>
+   <button class="btn more" type="button" aria-label="Zoom in" data-tooltip="Zoom in"><svg class="spin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10H16 M10 4V16"/></svg></button>
+   <button class="btn fit" type="button" aria-label="Fit to screen" data-tooltip="Fit to screen"><svg class="spin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8V3H8 M12 3H17V8 M17 12V17H12 M8 17H3V12"/><circle cx="10" cy="10" r="2.3"/></svg></button>
+   <div class="inline-only"><select class="form-select jump" aria-label="Choose a paper"><option value="">Choose a paper</option></select></div>
+  </div>
+ </div>
+ <aside class="reader" hidden aria-label="Reading notes">
+  <div class="readhead">
+   <div class="nrow"><button class="btn btn-ghost back" aria-label="Go back" type="button">←</button><span class="paneltag"></span></div>
+   <button type="button" class="btn btn-ghost shut" aria-label="Close details">✕</button>
+  </div>
+  <div class="reading"></div>
+ </aside>
+</div>
+<footer class="footer">
+ <div class="legend"></div>
+ <div class="footkey text-small" role="group" aria-label="Filter connections">
+   <span class="scaleKey"><svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true" fill="currentColor"><circle cx="4" cy="9" r="3"/><circle cx="17" cy="7" r="6"/></svg>Importance</span>
+
+   <button type="button" class="filter" data-kind="all" aria-pressed="true">All</button>
+   <button type="button" class="filter" data-kind="cite" aria-pressed="false"><i class="linekey"></i>Citations <span></span></button>
+   <button type="button" class="filter" data-kind="related" aria-pressed="false"><i class="linekey lgdash"></i>Thematic <span></span></button>
+  </div>
+</footer>
+<span class="sr-only live" aria-live="polite"></span>
+</div>
+<script id="graph-data" type="application/json">/* DATA */</script>
+<script>
+(()=>{
+'use strict';
+/* graph.js */
+/* reader.js */
+/* digest.js */
+})();
+</script>
+</body>
+</html>
