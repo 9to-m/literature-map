@@ -1,0 +1,307 @@
+{
+  "title": "Neural Quantum States",
+  "topics": [
+    "Variational ground states",
+    "Representation and entanglement",
+    "Autoregressive sampling",
+    "Frustration and optimisation"
+  ],
+  "papers": [
+    {
+      "id": "carleo2017",
+      "title": "Solving the quantum many-body problem with artificial neural networks",
+      "authors": "Giuseppe Carleo, Matthias Troyer",
+      "label": "Carleo & Troyer",
+      "year": 2017,
+      "topic": "Variational ground states",
+      "importance": 5,
+      "summary": "Can a compact neural network represent a quantum state of many spins? Carleo and Troyer used a restricted Boltzmann machine to represent the wave function and minimised its energy. For an 80-spin transverse-field Ising chain, they achieved a relative ground-state energy error of about one part per million, even at the critical field.",
+      "notes": "Start with the left panel of Fig. 3. It plots energy error against the number of hidden units per visible spin. Figure 4 asks whether the network can track the time evolution after a sudden change in the interactions.",
+      "url": "https://arxiv.org/pdf/1606.02318v1",
+      "source": "arXiv v1, Figs. 3 and 4 and accompanying text",
+      "arxiv": "1606.02318",
+      "reason": "This paper sets out the computational framework for neural quantum states used throughout this collection."
+    },
+    {
+      "id": "deng2017",
+      "title": "Quantum Entanglement in Neural Network States",
+      "authors": "Dong-Ling Deng, Xiaopeng Li, S. Das Sarma",
+      "label": "Deng",
+      "year": 2017,
+      "topic": "Representation and entanglement",
+      "importance": 4,
+      "summary": "How does the range of network connections constrain entanglement? The authors prove that a restricted Boltzmann machine with fixed-range connections obeys an area law for entanglement entropy. With long-range connections, they construct a spin chain whose entanglement entropy grows linearly with the length of a contiguous block.",
+      "notes": "Theorem 1 gives a general upper bound for short-range networks. Theorem 2 constructs a highly entangled example for blocks of up to half the chain.",
+      "url": "https://arxiv.org/pdf/1701.04844v3",
+      "source": "arXiv v3, Theorems 1 and 2",
+      "arxiv": "1701.04844",
+      "reason": "The bounds help distinguish limits on what a network can represent from difficulties in training it."
+    },
+    {
+      "id": "chen2018",
+      "title": "Equivalence of restricted Boltzmann machines and tensor network states",
+      "authors": "Jing Chen, Song Cheng, Haidong Xie, Lei Wang, Tao Xiang",
+      "label": "Chen",
+      "year": 2018,
+      "topic": "Representation and entanglement",
+      "importance": 3,
+      "summary": "How much information does a restricted Boltzmann machine encode? The authors give an algorithm for converting it into a tensor network. In their matrix product state construction, the number of index combinations to retain can grow rapidly when several long-range connections cross the same cut.",
+      "notes": "Follow the binary indices in Fig. 2. Combining two of them gives four possible values. The resulting bond dimension may still admit compression.",
+      "url": "https://arxiv.org/pdf/1701.04831v2",
+      "source": "arXiv v2, Fig. 2 and Algorithm 1",
+      "arxiv": "1701.04831",
+      "reason": "The conversion can be checked one step at a time."
+    },
+    {
+      "id": "sun2022",
+      "title": "Entanglement Features of Random Neural Network Quantum States",
+      "authors": "Xiao-Qi Sun, Tamra Nebabu, Xizhi Han, Michael O. Flynn, Xiao-Liang Qi",
+      "label": "Sun",
+      "year": 2022,
+      "topic": "Representation and entanglement",
+      "importance": 2,
+      "summary": "Do neighbouring levels in the entanglement spectrum of a random neural quantum state repel each other? Pooling levels from different symmetry sectors gives spacings that look nearly uncorrelated. Within a single spin-flip sector, some tests reveal level repulsion.",
+      "notes": "Figure 12 compares ratios of adjacent level spacings. With many hidden units, the result can also depend on which part of the spectrum is examined.",
+      "url": "https://arxiv.org/pdf/2203.00020v2",
+      "source": "arXiv v2, pp. 12–13, Fig. 12",
+      "arxiv": "2203.00020",
+      "reason": "This example shows how a symmetry choice can change the interpretation of entanglement statistics for random parameters."
+    },
+    {
+      "id": "sharir2020",
+      "title": "Deep Autoregressive Models for the Efficient Variational Simulation of Many-Body Quantum Systems",
+      "authors": "Or Sharir, Yoav Levine, Noam Wies, Giuseppe Carleo, Amnon Shashua",
+      "label": "Sharir",
+      "year": 2020,
+      "topic": "Autoregressive sampling",
+      "importance": 4,
+      "summary": "How can a sampler avoid getting stuck in one magnetisation sector? The network predicts the conditional probability of each spin in sequence, generating independent configurations directly. On a 12 × 12 Ising lattice, the samples covered both magnetisation directions and the mean total magnetisation was close to the expected value of zero.",
+      "notes": "Independence applies to complete configurations. Within a configuration, each new spin can depend on those already drawn.",
+      "url": "https://arxiv.org/pdf/1902.04057v3",
+      "source": "arXiv v3, pp. 3–4, Fig. 2",
+      "arxiv": "1902.04057",
+      "reason": "This direct sampling method provides a useful reference for comparing sampling strategies."
+    },
+    {
+      "id": "hibat2020",
+      "title": "Recurrent neural network wave functions",
+      "authors": "Mohamed Hibat-Allah, Martin Ganahl, Lauren E. Hayward, Roger G. Melko, Juan Carrasquilla",
+      "label": "Hibat-Allah",
+      "year": 2020,
+      "topic": "Autoregressive sampling",
+      "importance": 4,
+      "summary": "Can a recurrent neural network preserve long-range correlations while generating one spin at a time? The network carries information about earlier spins through its hidden state. On a critical Ising chain, its spin correlations and entanglement entropy agreed with density matrix renormalisation group calculations.",
+      "notes": "Figure 3(c) compares entanglement entropy for chains of 20 and 80 spins. Enforcing parity symmetry further improved accuracy on the longer chain.",
+      "url": "https://arxiv.org/pdf/2002.02973v4",
+      "source": "arXiv v4, pp. 5–6, Fig. 3",
+      "arxiv": "2002.02973",
+      "reason": "The recurrent wave function gives later studies a concrete model for comparison."
+    },
+    {
+      "id": "wu2023",
+      "title": "From tensor-network quantum states to tensorial recurrent neural networks",
+      "authors": "Dian Wu, Riccardo Rossi, Filippo Vicentini, Giuseppe Carleo",
+      "label": "Wu",
+      "year": 2023,
+      "topic": "Autoregressive sampling",
+      "importance": 3,
+      "summary": "What does a recurrent network remember in tensor network terms? The authors show how a recurrent network can represent a one-dimensional matrix product state exactly. They extend the memory update to two dimensions and report comparable energy accuracy at much smaller bond dimensions for a square-lattice antiferromagnet.",
+      "notes": "Bond dimension counts the states an index can carry between tensors. The one-dimensional construction is exact. The evidence for performance in two dimensions comes from numerical comparisons.",
+      "url": "https://arxiv.org/pdf/2206.12363v2",
+      "source": "arXiv v2, Fig. 1 and Sections VI–VII",
+      "arxiv": "2206.12363",
+      "reason": "This paper connects the memory of a recurrent network to the structure of a tensor network."
+    },
+    {
+      "id": "choo2019",
+      "title": "Two-dimensional frustrated J1-J2 model studied with neural network quantum states",
+      "authors": "Kenny Choo, Titus Neupert, Giuseppe Carleo",
+      "label": "Choo",
+      "year": 2019,
+      "topic": "Frustration and optimisation",
+      "importance": 3,
+      "summary": "When competing interactions favour incompatible spin patterns, where does a neural network struggle most? The authors compared a convolutional network with exact results on a 6 × 6 square lattice. Among the couplings tested, the largest relative ground-state energy error occurred at J₂/J₁ = 0.55.",
+      "notes": "The authors discuss how an initial choice of signs might bias training and how the absence of exact spin-rotation symmetry might affect the result.",
+      "url": "https://arxiv.org/pdf/1903.06713v1",
+      "source": "arXiv v1, pp. 4–5, Fig. 2(a)",
+      "arxiv": "1903.06713",
+      "reason": "The square lattice provides a numerical benchmark for frustrated magnets."
+    },
+    {
+      "id": "westerhout2020",
+      "title": "Generalization properties of neural network approximations to frustrated magnet ground states",
+      "authors": "Tom Westerhout, Nikita Astrakhantsev, Konstantin S. Tikhonov, Mikhail I. Katsnelson, Andrey A. Bagrov",
+      "label": "Westerhout",
+      "year": 2020,
+      "topic": "Frustration and optimisation",
+      "importance": 3,
+      "summary": "Can a network infer unseen wave function coefficients from a small known subset? On a strongly frustrated kagome lattice, the network struggled to predict signs even when given the exact magnitudes. With the signs supplied, it predicted the magnitudes much more accurately.",
+      "notes": "Each curve in Fig. 5 holds one part of the coefficients fixed. The vertical axis measures state overlap, so configurations with small coefficients contribute little to the score.",
+      "url": "https://arxiv.org/pdf/1907.08186v3",
+      "source": "arXiv v3, pp. 5–6, Fig. 5",
+      "arxiv": "1907.08186",
+      "reason": "The supervised learning experiment isolates the difficulty of predicting signs."
+    },
+    {
+      "id": "bukov2021",
+      "title": "Learning the ground state of a non-stoquastic quantum Hamiltonian in a rugged neural network landscape",
+      "authors": "Marin Bukov, Markus Schmitt, Maxime Dupont",
+      "label": "Bukov",
+      "year": 2021,
+      "topic": "Frustration and optimisation",
+      "importance": 4,
+      "summary": "Does sampling noise explain why training stalls at high energy? On a frustrated 6 × 6 square lattice, the authors summed over every configuration in the target symmetry sector. Removing sampling noise barely changed the lowest energy reached, pointing to another source of error in this example.",
+      "notes": "Figure 9 increases the sample count. Figure 10 tests the limiting case by exact summation. Both use a next-nearest to nearest-neighbour coupling ratio of 0.5.",
+      "url": "https://arxiv.org/pdf/2011.11214v3",
+      "source": "arXiv v3, Section 5.2, Figs. 9–10",
+      "arxiv": "2011.11214",
+      "reason": "Exact summation isolates sampling error and helps identify what limits optimisation."
+    }
+  ],
+  "links": [
+    {
+      "from": "deng2017",
+      "to": "carleo2017",
+      "type": "cite",
+      "label": "Limiting the range of connections",
+      "why": "Deng et al. study the restricted Boltzmann machine used by Carleo and Troyer. They ask which connections cross a subsystem boundary and can therefore contribute to entanglement across it.",
+      "evidence": "Deng, arXiv v3, Theorem 1, Ref. [22]"
+    },
+    {
+      "from": "chen2018",
+      "to": "carleo2017",
+      "type": "cite",
+      "label": "A tensor representation of the wave function",
+      "why": "Chen et al. identify visible units with physical variables and hidden units with auxiliary variables. This lets them analyse the restricted Boltzmann machine used by Carleo and Troyer as a tensor network.",
+      "evidence": "Chen, arXiv v2, pp. 2 and 4, Ref. [17]"
+    },
+    {
+      "from": "chen2018",
+      "to": "deng2017",
+      "type": "cite",
+      "label": "The cost of connections across a cut",
+      "why": "Deng et al. ask how much entanglement connections across a cut can carry. Chen et al. ask how much the bond dimension of a matrix product state must grow to accommodate those connections.",
+      "evidence": "Chen, arXiv v2, Fig. 2, Algorithm 1, Ref. [83]"
+    },
+    {
+      "from": "sun2022",
+      "to": "deng2017",
+      "type": "cite",
+      "label": "Revisiting spectral statistics",
+      "why": "Deng et al. report approximately Poissonian level spacings in the entanglement spectra of random networks. Sun et al. reproduce this observation and show how mixing symmetry sectors can affect the interpretation.",
+      "evidence": "Sun, arXiv v2, p. 12, Fig. 12, Ref. [27]"
+    },
+    {
+      "from": "sharir2020",
+      "to": "carleo2017",
+      "type": "cite",
+      "label": "Sampling configurations directly",
+      "why": "Sharir et al. retain the variational search for low-energy states and draw configurations directly from a sequence of conditional probabilities. Their bibliography lists the same paper twice. The map counts it once.",
+      "evidence": "Sharir, arXiv v3, pp. 4–5, Refs. [7] and [27]"
+    },
+    {
+      "from": "hibat2020",
+      "to": "sharir2020",
+      "type": "cite",
+      "label": "Generating one spin at a time",
+      "why": "Sharir et al. use an autoregressive factorisation for direct sampling. Hibat-Allah et al. use recurrent memory to encode earlier spins and predict the conditional probability of the next one.",
+      "evidence": "Hibat-Allah, arXiv v4, Fig. 1(c), Ref. [56]"
+    },
+    {
+      "from": "hibat2020",
+      "to": "carleo2017",
+      "type": "cite",
+      "label": "A recurrent neural wave function",
+      "why": "Carleo and Troyer use a restricted Boltzmann machine. Hibat-Allah et al. use a recurrent network and test it against spin correlations and entanglement entropy on a critical Ising chain.",
+      "evidence": "Hibat-Allah, arXiv v4, Fig. 3, Ref. [9]"
+    },
+    {
+      "from": "wu2023",
+      "to": "chen2018",
+      "type": "cite",
+      "label": "Converting between network representations",
+      "why": "Chen et al. convert a restricted Boltzmann machine into a tensor network. Wu et al. start from a matrix product state and construct a recurrent network. The architectures and the direction of conversion differ.",
+      "evidence": "Wu, arXiv v2, Fig. 1, Section VII, Ref. [31]"
+    },
+    {
+      "from": "wu2023",
+      "to": "hibat2020",
+      "type": "cite",
+      "label": "What the memory vector stores",
+      "why": "Wu et al. build on recurrent encoding of earlier spins. They show that contracting the preceding tensors of a matrix product state gives a vector that can serve directly as the recurrent memory.",
+      "evidence": "Wu, arXiv v2, p. 2, Fig. 1, Ref. [37]"
+    },
+    {
+      "from": "choo2019",
+      "to": "carleo2017",
+      "type": "cite",
+      "label": "Adding competing interactions",
+      "why": "Choo et al. apply neural ground-state search to a square-lattice magnet with next-nearest-neighbour interactions. They compare with exact results to identify the coupling strengths at which energy estimates deteriorate.",
+      "evidence": "Choo, arXiv v1, Fig. 2(a), Ref. [13]"
+    },
+    {
+      "from": "westerhout2020",
+      "to": "choo2019",
+      "type": "cite",
+      "label": "Can the network learn signs?",
+      "why": "Choo et al. find larger energy errors when the initial signs differ substantially from the true ones. Westerhout et al. learn magnitudes and signs separately to test sign prediction in isolation.",
+      "evidence": "Westerhout, arXiv v3, Fig. 5, Ref. [37]"
+    },
+    {
+      "from": "bukov2021",
+      "to": "choo2019",
+      "type": "cite",
+      "label": "Tracing the energy error on a square lattice",
+      "why": "For the frustrated square lattice studied by Choo et al., Bukov et al. set the coupling ratio to 0.5. They increase the sample count and then sum exactly to isolate the effect of sampling error.",
+      "evidence": "Bukov, arXiv v3, Section 5.2, Figs. 9–10, Ref. [61]"
+    },
+    {
+      "from": "bukov2021",
+      "to": "westerhout2020",
+      "type": "cite",
+      "label": "Learning magnitude and phase separately",
+      "why": "Westerhout et al. test prediction with known coefficients. During energy minimisation, Bukov et al. fix either the exact signs or the exact amplitudes and ask whether training then reaches the ground state.",
+      "evidence": "Bukov, arXiv v3, Section 5.1, Fig. 8, Ref. [63]"
+    },
+    {
+      "from": "bukov2021",
+      "to": "carleo2017",
+      "type": "cite",
+      "label": "Testing variational training",
+      "why": "Carleo and Troyer minimise energy with a neural network. Bukov et al. examine when this procedure stalls in frustrated magnets and test possible sources of training error individually.",
+      "evidence": "Bukov, arXiv v3, Section 5.2, Ref. [58]"
+    },
+    {
+      "from": "sharir2020",
+      "to": "bukov2021",
+      "type": "related",
+      "label": "Sampling failure or stalled optimisation?",
+      "why": "Direct sampling lets Sharir et al. reach both magnetisation sectors when local updates get trapped in one. In a different model, Bukov et al. see little improvement even with exact summation. The two failure modes call for different tests.",
+      "evidence": "Sharir, Fig. 2 and Bukov, Figs. 9–10"
+    },
+    {
+      "from": "sun2022",
+      "to": "hibat2020",
+      "type": "related",
+      "label": "Spin-flip symmetry",
+      "why": "Sun et al. separate levels by spin-flip symmetry before computing spectral statistics. Hibat-Allah et al. impose the symmetry on a trial wave function to improve the entropy estimate on a long chain. Symmetry enters the analysis in one case and the model in the other.",
+      "evidence": "Sun, p. 12, Fig. 12 and Hibat-Allah, p. 6, Fig. 3(c)"
+    },
+    {
+      "from": "deng2017",
+      "to": "wu2023",
+      "type": "related",
+      "label": "Entanglement and boundary size",
+      "why": "Deng et al. prove that short-range connections restrict the entanglement entropy of a restricted Boltzmann machine. Wu et al. design a two-dimensional recurrent network that can represent area-law entanglement. Both relate entanglement to the paths along which information travels.",
+      "evidence": "Deng, Theorem 1 and Wu, Section VII"
+    },
+    {
+      "from": "sun2022",
+      "to": "choo2019",
+      "type": "related",
+      "label": "What does symmetry change?",
+      "why": "Sun et al. test how spin-flip symmetry affects entanglement level statistics. Choo et al. use total spin squared to check rotational symmetry. One test concerns the grouping of levels, the other checks for contributions from other spin sectors.",
+      "evidence": "Sun, p. 12, Fig. 12 and Choo, p. 5, Fig. 3(c)"
+    }
+  ]
+}

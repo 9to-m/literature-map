@@ -1,0 +1,975 @@
+<!doctype html>
+<!-- literature-map:generated -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Literature Map</title>
+<style>
+:root{
+ color-scheme:light dark;
+ --background:light-dark(#f8fafc,#10151e);--foreground:light-dark(#16223c,#eaf0f7);--popover:light-dark(#ffffff,#191f2c);
+ --muted-foreground:light-dark(#57667b,#a9b5ca);--border:light-dark(#dbe2eb,#303b4d);--card:light-dark(#edf2f8,#232d3d);
+ --viz-series-1:light-dark(#365ed3,#82a2ff);--viz-series-2:light-dark(#e16940,#ff986f);--viz-series-3:light-dark(#0a9289,#47d0bd);
+ --viz-series-4:light-dark(#be4f85,#f98fbc);--viz-series-5:light-dark(#8057c8,#b197ef);--viz-series-6:light-dark(#c38919,#f1bd51);
+ --primary:var(--viz-series-1);--secondary:var(--card); --card-foreground:var(--foreground);--font-size-base:14px;
+ font-family:Inter,"Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+ font-size:14px;color:var(--foreground);background:var(--background)
+}
+*{box-sizing:border-box}
+body{margin:0}
+h1,h2,h3,h4,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,.cursor-interaction,select,summary{cursor:pointer}
+a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+button{border:none;background:none}
+.btn{min-height:34px;display:inline-flex;justify-content:center;align-items:center;border:1px solid var(--border);border-radius:9px;padding:6px 12px;background:var(--popover);gap:6px;line-height:1.4}
+.btn:hover{background:var(--card)}
+.btn-ghost{background:none;border-color:transparent}
+.form-select,.form-control{border:1px solid var(--border);border-radius:9px;padding:8px 12px;background:var(--popover);min-width:0}
+.text-small{font-size:12px}.text-muted{color:var(--muted-foreground)}.tabular-nums{font-variant-numeric:tabular-nums}
+.viz-row,.viz-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.btn-block{width:100%}
+.sr-only{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+#literature-map{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+#literature-map .mast{display:flex;align-items:center;padding:18px 26px;gap:16px;border-bottom:1px solid var(--border);background:var(--popover)}
+#literature-map .brand{display:flex;align-items:center;gap:13px}
+#literature-map .title{font-size:20px;letter-spacing:.02em;font-weight:650}
+#literature-map .wordmark{font-size:11px;letter-spacing:.13em;font-weight:600;color:var(--muted-foreground);margin-top:3px}
+#literature-map .mast .counter{font-size:13px;border-left:1px solid var(--border);padding-left:16px;line-height:24px}
+#literature-map .search{margin-left:auto;position:relative;width:min(30vw,340px)}
+#literature-map .search input{font-size:14px;width:100%;height:40px;border-radius:12px;padding:0 34px 0 38px;background:var(--background)}
+#literature-map .search .spy{position:absolute;top:11px;left:13px;color:var(--muted-foreground);pointer-events:none}
+#literature-map .results{position:absolute;max-height:min(50dvh,450px);overflow:auto;top:calc(100% + 8px);right:0;width:min(440px,93vw);z-index:20;background:var(--popover);border:1px solid var(--border);border-radius:13px;box-shadow:0 12px 36px color-mix(in srgb,var(--foreground) 12%,transparent);padding:6px}
+#literature-map .results button{padding:10px 12px;text-align:left;display:block;width:100%;border-radius:7px}
+#literature-map .results .rtitle{display:block;margin-top:4px;line-height:1.4;overflow-wrap:anywhere}
+#literature-map .results button:hover,#literature-map .results button:focus-visible{background:var(--card)}
+#literature-map .workspace{display:flex;flex:1;min-height:0}
+#literature-map .field{flex:1;min-width:0;min-height:0;overflow:hidden;position:relative}
+#literature-map .reader{flex:0 0 clamp(355px,30vw,490px);border-left:1px solid var(--border);background:var(--popover);overflow:auto;scrollbar-gutter:stable;padding:0 24px 28px}
+#literature-map .readhead{position:sticky;top:0;background:var(--popover);padding:15px 0 10px;z-index:4}
+#literature-map .readhead .btn{min-width:34px;padding:5px 9px}
+#literature-map .readtitle{font-size:21px;font-weight:640;letter-spacing:-.015em;line-height:1.3}
+#literature-map .footer{padding:12px 23px;border-top:1px solid var(--border);background:var(--popover);display:flex;gap:10px 26px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#literature-map .footkey{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#literature-map .legend{column-gap:20px}
+#literature-map .legkey{font-size:13px}
+#literature-map .navbox{position:absolute;bottom:18px;right:20px;background:var(--popover);padding:4px;display:flex;gap:1px;align-items:center;border:1px solid var(--border);border-radius:12px;box-shadow:0 4px 14px color-mix(in srgb,var(--foreground) 6%,transparent)}
+#literature-map .navbox .btn{padding:6px;min-width:34px;border:none;font-size:18px}
+#literature-map .navbox .scale{font-size:12px;min-width:48px;text-align:center}
+#literature-map .infobox{position:absolute;bottom:23px;left:25px;max-width:calc(100% - 270px);background:color-mix(in srgb,var(--background) 90%, transparent);line-height:1.7;border-radius:6px}
+#literature-map .scopeInfo{position:absolute;left:18px;top:14px}
+#literature-map .scopeInfo summary{font-size:12px;letter-spacing:.02em;color:var(--muted-foreground);list-style:none;padding:6px 8px}
+#literature-map .scopeInfo summary:hover{color:var(--foreground)}
+#literature-map .scopeInfo[open]{width:min(350px,calc(100% - 30px));background:var(--popover);border-radius:12px;box-shadow:0 8px 32px color-mix(in srgb,var(--foreground) 12%,transparent);padding:9px;z-index:6;border:1px solid var(--border)}
+#literature-map .scopeInfo p{font-size:13px;line-height:1.72;padding:5px 9px}
+#literature-map .returnlayout{position:absolute;right:20px;top:14px}
+#literature-map .hovercard{position:absolute;pointer-events:none;z-index:3;font-size:13px;line-height:1.5;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--popover);box-shadow:0 3px 14px color-mix(in srgb,var(--foreground) 10%,transparent);width:max-content;max-width:min(290px,90%)}
+#literature-map .hovercard strong{display:block;font-size:14px}
+#literature-map .inline-only{display:none}
+#literature-map [hidden]{display:none!important}
+#literature-map .viz-row{row-gap:6px}
+#literature-map .reading .relentry .btn{justify-content:flex-start;text-align:left;padding:11px 12px}
+#literature-map .reading .relentry .btn:hover{border-color:color-mix(in srgb,var(--foreground) 30%,var(--border))}
+#literature-map .reading .noteP{font-size:15px}
+@media(max-width:1040px){
+ #literature-map .mast{padding:13px 16px}
+ #literature-map .legend{column-gap:12px}
+ #literature-map .footer{padding:10px 16px;justify-content:center;row-gap:7px}
+ #literature-map .legkey{font-size:12px}
+ #literature-map .reader{padding:0 18px 24px}
+ #literature-map .infobox{left:13px}
+}
+@media(max-width:790px){
+ #literature-map .workspace{flex-direction:column}
+ #literature-map .reader{border-top:1px solid var(--border);border-left:none;flex:0 0 49%;width:100%;padding:0 18px 20px}
+ #literature-map:has(.reader:not([hidden])) .footer,#literature-map:has(.reader:not([hidden])) .infobox{display:none}
+ #literature-map .search{width:34vw}
+ #literature-map .mast{gap:8px}
+ #literature-map .mast .counter{font-size:12px;line-height:1.5;padding:0;border:none}
+ #literature-map .navbox{bottom:9px;right:10px;padding:2px}
+ #literature-map .scopeInfo{left:6px;top:4px}
+ #literature-map .returnlayout{right:8px;top:5px}
+ #literature-map .readhead{padding:6px 0}
+ #literature-map .infobox{font-size:11px;bottom:12px;max-width:calc(100% - 200px)}
+}
+@media(max-width:640px){
+ #literature-map .mast{padding:10px 14px;flex-wrap:wrap;gap:8px}
+ #literature-map .brand{gap:8px}
+ #literature-map .brand svg{width:31px;height:31px}
+ #literature-map .title{font-size:16px}
+ #literature-map .wordmark{font-size:9px}
+ #literature-map .mast .counter{margin-left:auto}
+ #literature-map .search{width:100%}
+ #literature-map .search input{height:35px;font-size:16px}
+ #literature-map .search .spy{top:9px}
+ #literature-map .footer{padding:9px 8px;gap:7px}
+ #literature-map .legend{justify-content:center;column-gap:11px;row-gap:4px}
+ #literature-map .footkey{gap:9px;font-size:11px}
+ #literature-map .readtitle{font-size:18px}
+ #literature-map .infobox{display:none}
+ #literature-map .reader{flex-basis:53%}
+ #literature-map .scopeInfo[open]{max-height:90%;overflow:auto}
+ #literature-map .scopeInfo summary{background:var(--background);border-radius:8px}
+ #literature-map .navbox .btn{min-width:38px;min-height:38px}
+}
+@media(max-height:520px) and (max-width:790px) and (orientation:landscape){
+ #literature-map .workspace{flex-direction:row}
+ #literature-map .reader{flex-basis:48%}
+ #literature-map .footer{display:none}
+}
+#literature-map .viewmode{padding:9px 15px;white-space:nowrap;background:var(--primary);border-radius:10px;color:var(--popover);font-size:14px;font-weight:600;line-height:22px}
+#literature-map .viewmode:hover{background:color-mix(in srgb,var(--primary) 88%,var(--foreground))}
+#literature-map .digest{flex:1;overflow:auto;min-height:0;background:var(--popover)}
+.digestFrame{max-width:1110px;margin:auto;padding:32px 36px 88px;display:grid;grid-template-columns:214px minmax(0,1fr);column-gap:clamp(42px,6vw,88px)}
+.digestTOC{position:sticky;top:32px;align-self:start}
+.digestTOC .tocName{color:var(--muted-foreground);font-size:13px;padding:8px 12px 16px}
+.digestTOC .topicButton{display:flex;align-items:center;gap:10px;width:100%;border-radius:8px;padding:12px;margin-bottom:4px;text-align:left}
+.digestTOC .topicButton:hover{background:var(--background)}
+.digestTOC .topicButton[aria-current=location]{background:var(--card);font-weight:600}
+.digestTOC .mobileTOC{display:none}
+.digest .qty{font-variant-numeric:tabular-nums;font-size:13px;font-weight:400;color:var(--muted-foreground);margin-left:auto}
+.digestGroup+.digestGroup{margin-top:50px}
+.digest .groupHeading{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:640;line-height:1.45;padding-bottom:16px;border-bottom:2px solid var(--nc)}
+.digest .groupHeading .dotKey{width:14px!important;height:14px!important}
+.digestItem{padding:24px 0 27px;break-inside:avoid;overflow-wrap:anywhere}
+.digestItem+.digestItem{border-top:1px solid var(--border)}
+.digestMeta{display:flex;align-items:center;flex-wrap:wrap;font-size:14px;gap:7px 12px;font-weight:600}
+.digestMeta .itemNumber{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.07em;color:color-mix(in srgb,var(--nc) 70%,var(--foreground))}
+.digestMeta .sourceType{font-size:12px;color:var(--muted-foreground);font-weight:400}
+.digestMeta .openInMap{margin-left:auto;padding:3px 0;color:var(--primary);font-size:13px;font-weight:500}
+.digestMeta .openInMap:hover{text-decoration:underline}
+.digest .itemHeading{font-size:18px;font-weight:600;line-height:1.4;margin:7px 0 11px;text-wrap:pretty}
+.digest .abstractText{font-size:16px;line-height:1.9}
+.digest .evidenceLink{display:inline-block;font-size:13px;line-height:1.55;margin-top:10px}
+@media(max-width:990px){
+ #literature-map .mast .counter{display:none}
+ .digestFrame{padding-inline:20px;grid-template-columns:176px minmax(0,1fr);column-gap:30px}
+ .digestTOC .topicButton{padding:10px 6px;font-size:13px}
+}
+@media(max-width:790px){
+ .digestFrame{display:block;padding:0 18px 50px}
+ .digestTOC{top:0;background:var(--popover);padding:9px 0 10px}
+ .digestTOC .topicButton,.digestTOC .tocName{display:none}
+ .digestTOC .mobileTOC{display:block;width:100%;background:var(--background);border:1px solid var(--border);border-radius:9px;padding:8px;font-size:16px}
+ .digest .groupHeading{padding:9px 0 12px;font-size:20px}
+ .digestItem{padding:18px 0}
+ .digest .itemHeading{font-size:17px}
+ .digest .abstractText{font-size:15px;line-height:1.82}
+ .digestMeta{gap:6px;font-size:13px}
+}
+@media(max-width:640px){
+ #literature-map .search{order:3}
+ #literature-map .viewmode{padding:6px 10px;font-size:13px;margin-left:auto}
+}
+@media(max-width:370px){
+ body[data-standalone] #literature-map .brand .wordmark.full-only:not([hidden]){display:none}
+ #literature-map .mast{padding-inline:10px}
+ #literature-map .title{font-size:15px}
+}
+@media print{
+ body[data-standalone] #literature-map:has(.digest:not([hidden])){height:auto;overflow:visible;display:block}
+ #literature-map:has(.digest:not([hidden])) .mast,.digestTOC,.digestMeta .openInMap{display:none}
+ .digestFrame{display:block;padding:0}
+ #literature-map .digest{overflow:visible}
+ .digest .groupHeading{break-after:avoid}
+ .digest .abstractText{font-size:11pt}
+ .digestItem{padding:14px 0}
+}
+#literature-map{--tint1:var(--viz-series-1);--tint2:var(--viz-series-2);--tint3:var(--viz-series-3);--tint4:var(--viz-series-4);--tint5:var(--viz-series-5);--tint6:var(--viz-series-6);--hair:color-mix(in srgb,var(--foreground) 33%,var(--background));--dull:color-mix(in srgb,var(--foreground) 70%,var(--background));color:var(--foreground);min-width:0}
+#literature-map .full-only{display:none}
+body[data-standalone] #literature-map .full-only:not([hidden]){display:block}
+body[data-standalone] #literature-map .brand .full-only{display:inline-block}
+#literature-map .surface{width:100%;display:block;touch-action:none;user-select:none;cursor:grab;background-color:var(--background);background-image:radial-gradient(circle,color-mix(in srgb,var(--foreground) 10%,transparent) .7px,transparent 1px)}
+#literature-map .surface.dragging{cursor:grabbing}
+#literature-map .surface.dragging *{cursor:grabbing!important}
+#literature-map .netPath{stroke:var(--hair);fill:none;stroke-width:1.05;pointer-events:none}
+#literature-map .netPath.indirect{stroke-dasharray:4 5;stroke-width:1.1}
+#literature-map .hotPath{fill:none;stroke:transparent;stroke-width:12px;pointer-events:stroke}
+#literature-map .nPoint,#literature-map .tagText{user-select:none}
+#literature-map .tagText{font-family:"Segoe UI",Inter,system-ui,sans-serif;fill:var(--foreground);letter-spacing:0}
+#literature-map .tagBack{fill:var(--background);fill-opacity:.88}
+#literature-map .circleMark{fill:var(--nc)}
+#literature-map .focusMark{stroke:var(--nc);stroke-width:1.8;fill:none}
+#literature-map .dotKey{width:10px;height:10px;display:inline-block;border-radius:50%;background:var(--nc);flex:none}
+#literature-map .legkey,#literature-map .scaleKey{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--dull)}
+#literature-map .linekey{display:inline-block;width:23px;border-top:1.5px solid var(--muted-foreground)}
+#literature-map .lgdash{border-top-style:dashed}
+#literature-map .legend,#literature-map .readhead,#literature-map .nrow,#literature-map .footkey{display:flex;flex-wrap:wrap;align-items:center;gap:6px 13px}
+#literature-map .readhead{justify-content:space-between;font-weight:500;font-size:13px}
+#literature-map .readtitle{overflow-wrap:anywhere;word-break:normal}
+#literature-map .reading{line-height:1.58;overflow-wrap:anywhere}
+#literature-map .reading .noteP{line-height:1.85}
+#literature-map .reading .abstractText{line-height:1.86;font-size:1.06em}
+#literature-map .reading .evidenceLink{display:inline-block;line-height:1.55;font-size:12.5px;margin-top:8px}
+#literature-map .reading .priorNote{margin-top:15px;padding:10px 0;border-block:1px solid var(--border)}
+#literature-map .reading .priorNote summary{font-size:13px;color:var(--dull);line-height:1.6}
+#literature-map .reading .priorNote p{margin-top:6px}
+#literature-map .reading .paperId{margin-top:8px;line-height:1.5}
+#literature-map .reading a{overflow-wrap:anywhere}
+#literature-map .reading .section{margin-top:18px}
+#literature-map .reading .aux{margin-top:7px;line-height:1.6;font-size:13px;color:var(--muted-foreground)}
+#literature-map .reading .noteHead{font-size:16px;font-weight:600;margin-bottom:5px}
+#literature-map .reading .keyName{font-size:12px;font-weight:600;color:var(--muted-foreground);margin:10px 0 3px}
+#literature-map .reading .rowLink{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#literature-map .reading .relentry{margin:7px 0}
+#literature-map .reading .relentry .relLab{white-space:normal;overflow-wrap:anywhere;display:block;font-size:13px;text-align:left;flex:1}
+#literature-map .reading .pathNames{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#literature-map .reading .pathNames .btn{white-space:normal}
+#literature-map .mini{font-size:12px;line-height:1.55}
+#literature-map .paperTone{color:color-mix(in srgb,var(--nc) 75%,var(--foreground))}
+#literature-map .spin{height:1.1em;width:1.1em}
+#literature-map .navbox .spin{display:block}
+#literature-map .scaleKey svg{display:inline-block}
+#literature-map .tinyText{font-size:12px}
+#literature-map .maplabel{color:var(--dull);line-height:1.65}
+#literature-map [hidden]{display:none!important}
+@media(max-width:640px){body[data-standalone] #literature-map .infobox.full-only{display:none}}
+body[data-standalone] #literature-map .reading .relLab{display:block}
+@media(pointer:coarse){#literature-map .hotPath{stroke-width:18px}}
+#literature-map .mast .brand {min-width:0}
+#literature-map .mast .brand svg {flex-shrink:0}
+#literature-map .mast .brand > div {min-width:0}
+#literature-map .title {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#literature-map .wordmark {white-space:nowrap}
+#literature-map .mast .counter,#literature-map .mast .search {flex-shrink:0}
+#literature-map .footkey {gap:5px}
+#literature-map .filter {padding:6px 10px;line-height:18px;font-size:13px;border-radius:7px;display:flex;align-items:center;gap:7px}
+#literature-map .filter[aria-pressed=true] {background:var(--card);font-weight:600;color:var(--primary)}
+#literature-map .filter:hover {box-shadow:inset 0 0 0 1px var(--border)}
+#literature-map .legkey {white-space:normal;overflow-wrap:anywhere}
+#literature-map .legend {flex:1}
+#literature-map .legend,#literature-map .digestTOC {max-height:40vh;overflow:auto}
+#literature-map .digestTOC {max-height:calc(100dvh - 145px)}
+#literature-map .noteP {white-space:pre-line}
+#literature-map .keyName {color:var(--muted-foreground)}
+#literature-map .reading .abstractText {font-size:15px}
+#literature-map .itemHeading,#literature-map .groupHeading,#literature-map .digestTOC {overflow-wrap:anywhere}
+#literature-map .reading a:focus-visible {text-decoration:underline}
+#literature-map .footer {padding-block:10px}
+#literature-map .hovercard {overflow-wrap:anywhere}
+#literature-map .digestTOC {z-index:1}
+#literature-map .netPath.indirect {stroke-dasharray:5 5}
+#literature-map .topicButton {overflow-wrap:anywhere}
+#literature-map .groupHeading .qty {white-space:nowrap}
+#literature-map .scopeInfo[open] {max-height:90%;overflow:auto}
+#literature-map .openInMap {cursor:pointer}
+#literature-map .readhead {gap:6px;flex-wrap:nowrap}
+#literature-map .readhead .nrow {min-width:0;overflow-wrap:anywhere}
+#literature-map .subLabel {font-size:12px;color:var(--muted-foreground)}
+@media(max-width:1040px){
+ #literature-map .legend {flex:1 1 100%;justify-content:center;max-height:16vh}
+}
+@media(max-width:640px){
+ #literature-map .mast .brand {max-width:calc(100% - 110px)}
+ #literature-map .footer .footkey .scaleKey {display:none}
+ #literature-map .filter {font-size:12px;padding:5px 7px}
+ #literature-map .linekey {width:16px}
+ #literature-map .legkey {font-size:11px}
+ #literature-map .wordmark {font-size:9px}
+ #literature-map .footer {gap:4px;padding:6px}
+}
+@media(max-width:640px){
+ #literature-map .title{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+ #literature-map .footer .footkey{justify-content:center}
+ #literature-map .digestTOC .mobileTOC{font-size:14px;min-width:0}
+}
+@media(min-width:641px) and (max-width:750px){
+ #literature-map .mast .search{width:28vw}
+ #literature-map .title{font-size:17px}
+}
+#literature-map .reading .abstractText,#literature-map .reading .noteP{line-height:1.62}
+#literature-map .reading .relLab .mini{display:block}
+
+</style>
+</head>
+<body data-standalone>
+<div id="literature-map">
+<header class="mast">
+ <div class="brand">
+  <svg class="full-only" width="43" height="43" viewBox="0 0 44 44" aria-hidden="true">
+   <g stroke="var(--foreground)" stroke-width="1.4" fill="none"><path d="M6 16 L19 6 37 15 30 36 10 33 6 16 23 21 37 15 M10 33 L23 21 19 6 M30 36 L23 21"/></g>
+   <g fill="var(--foreground)"><circle cx="19" cy="6" r="3"/><circle cx="37" cy="15" r="4"/><circle cx="10" cy="33" r="3"/></g>
+   <circle fill="var(--tint1)" cx="23" cy="21" r="7.5"/><circle fill="var(--tint3)" cx="6" cy="16" r="4.5"/><circle fill="var(--tint2)" cx="30" cy="36" r="4.5"/>
+  </svg>
+  <div><h2 class="title">Literature Map</h2><div class="wordmark full-only">LITERATURE &nbsp; MAP</div></div>
+ </div>
+ <div class="counter text-small text-muted tabular-nums"></div>
+ <div class="search full-only">
+  <svg class="spy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+  <input class="form-control" type="search" aria-label="Search by author, title or keyword" placeholder="Search papers" autocomplete="off">
+  <div class="results" hidden></div>
+ </div>
+</header>
+<div class="workspace">
+ <div class="field">
+  <svg class="surface" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Literature map. Drag the background to pan or a node to move it. Select a node to read notes or a line to inspect a connection.">
+   <g class="paths"></g><g class="highlight"></g><g class="hits"></g><g class="points"></g><g class="labels"></g>
+  </svg>
+  <details class="scopeInfo full-only">
+    <summary class="cursor-interaction">ⓘ How to read the map</summary>
+    <p>Drag the background to pan or a circle to move it. Scroll or pinch to zoom. Click a circle to read the notes or a line to see the evidence. Press Esc to go back or / to search.</p>
+    <p>Colour indicates the topic. Circle size shows importance to your question on a scale of 1 to 5. The layout groups connected papers together. Distance has no numerical meaning.</p>
+    <p>A solid arrow points from the citing paper to the paper it cites. A dashed line marks a thematic link. A pair can have both. Use the filters below to see each type separately.</p>
+    <p>Open Summaries to read by topic. Only documented links appear here. Papers without a line between them may still be related.</p>
+  </details>
+  <button type="button" class="btn returnlayout" hidden>Reset layout</button>
+  <div class="hovercard" hidden></div>
+  <div class="infobox full-only text-small text-muted">Drag to move · Scroll to zoom · Click a circle for notes or a line for evidence</div>
+  <div class="navbox">
+   <button class="btn less" type="button" aria-label="Zoom out" data-tooltip="Zoom out"><svg class="spin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10H16"/></svg></button>
+   <span class="scale tabular-nums text-small"></span>
+   <button class="btn more" type="button" aria-label="Zoom in" data-tooltip="Zoom in"><svg class="spin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10H16 M10 4V16"/></svg></button>
+   <button class="btn fit" type="button" aria-label="Fit to screen" data-tooltip="Fit to screen"><svg class="spin" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8V3H8 M12 3H17V8 M17 12V17H12 M8 17H3V12"/><circle cx="10" cy="10" r="2.3"/></svg></button>
+   <div class="inline-only"><select class="form-select jump" aria-label="Choose a paper"><option value="">Choose a paper</option></select></div>
+  </div>
+ </div>
+ <aside class="reader" hidden aria-label="Reading notes">
+  <div class="readhead">
+   <div class="nrow"><button class="btn btn-ghost back" aria-label="Go back" type="button">←</button><span class="paneltag"></span></div>
+   <button type="button" class="btn btn-ghost shut" aria-label="Close details">✕</button>
+  </div>
+  <div class="reading"></div>
+ </aside>
+</div>
+<footer class="footer">
+ <div class="legend"></div>
+ <div class="footkey text-small" role="group" aria-label="Filter connections">
+   <span class="scaleKey"><svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true" fill="currentColor"><circle cx="4" cy="9" r="3"/><circle cx="17" cy="7" r="6"/></svg>Importance</span>
+
+   <button type="button" class="filter" data-kind="all" aria-pressed="true">All</button>
+   <button type="button" class="filter" data-kind="cite" aria-pressed="false"><i class="linekey"></i>Citations <span></span></button>
+   <button type="button" class="filter" data-kind="related" aria-pressed="false"><i class="linekey lgdash"></i>Thematic <span></span></button>
+  </div>
+</footer>
+<span class="sr-only live" aria-live="polite"></span>
+</div>
+<script id="graph-data" type="application/json">{"title":"Neural Quantum States","groups":["Variational ground states","Representation and entanglement","Autoregressive sampling","Frustration and optimisation"],"nodes":[{"id":"carleo2017","title":"Solving the quantum many-body problem with artificial neural networks","by":"Giuseppe Carleo, Matthias Troyer","label":"Carleo & Troyer","yr":"2017","g":0,"x":0,"y":0,"r":33,"importance":5,"summary":"Can a compact neural network represent a quantum state of many spins? Carleo and Troyer used a restricted Boltzmann machine to represent the wave function and minimised its energy. For an 80-spin transverse-field Ising chain, they achieved a relative ground-state energy error of about one part per million, even at the critical field.","note":"Start with the left panel of Fig. 3. It plots energy error against the number of hidden units per visible spin. Figure 4 asks whether the network can track the time evolution after a sudden change in the interactions.","where":"arXiv v1, Figs. 3 and 4 and accompanying text","source":"https://arxiv.org/pdf/1606.02318v1","reason":"This paper sets out the computational framework for neural quantum states used throughout this collection.","keywords":[],"doi":"","arxiv":"1606.02318"},{"id":"deng2017","title":"Quantum Entanglement in Neural Network States","by":"Dong-Ling Deng, Xiaopeng Li, S. Das Sarma","label":"Deng","yr":"2017","g":1,"x":164.0,"y":0,"r":28,"importance":4,"summary":"How does the range of network connections constrain entanglement? The authors prove that a restricted Boltzmann machine with fixed-range connections obeys an area law for entanglement entropy. With long-range connections, they construct a spin chain whose entanglement entropy grows linearly with the length of a contiguous block.","note":"Theorem 1 gives a general upper bound for short-range networks. Theorem 2 constructs a highly entangled example for blocks of up to half the chain.","where":"arXiv v3, Theorems 1 and 2","source":"https://arxiv.org/pdf/1701.04844v3","reason":"The bounds help distinguish limits on what a network can represent from difficulties in training it.","keywords":[],"doi":"","arxiv":"1701.04844"},{"id":"chen2018","title":"Equivalence of restricted Boltzmann machines and tensor network states","by":"Jing Chen, Song Cheng, Haidong Xie, Lei Wang, Tao Xiang","label":"Chen","yr":"2018","g":1,"x":246.0,"y":124,"r":23,"importance":3,"summary":"How much information does a restricted Boltzmann machine encode? The authors give an algorithm for converting it into a tensor network. In their matrix product state construction, the number of index combinations to retain can grow rapidly when several long-range connections cross the same cut.","note":"Follow the binary indices in Fig. 2. Combining two of them gives four possible values. The resulting bond dimension may still admit compression.","where":"arXiv v2, Fig. 2 and Algorithm 1","source":"https://arxiv.org/pdf/1701.04831v2","reason":"The conversion can be checked one step at a time.","keywords":[],"doi":"","arxiv":"1701.04831"},{"id":"sun2022","title":"Entanglement Features of Random Neural Network Quantum States","by":"Xiao-Qi Sun, Tamra Nebabu, Xizhi Han, Michael O. Flynn, Xiao-Liang Qi","label":"Sun","yr":"2022","g":1,"x":328.0,"y":0,"r":18,"importance":2,"summary":"Do neighbouring levels in the entanglement spectrum of a random neural quantum state repel each other? Pooling levels from different symmetry sectors gives spacings that look nearly uncorrelated. Within a single spin-flip sector, some tests reveal level repulsion.","note":"Figure 12 compares ratios of adjacent level spacings. With many hidden units, the result can also depend on which part of the spectrum is examined.","where":"arXiv v2, pp. 12–13, Fig. 12","source":"https://arxiv.org/pdf/2203.00020v2","reason":"This example shows how a symmetry choice can change the interpretation of entanglement statistics for random parameters.","keywords":[],"doi":"","arxiv":"2203.00020"},{"id":"sharir2020","title":"Deep Autoregressive Models for the Efficient Variational Simulation of Many-Body Quantum Systems","by":"Or Sharir, Yoav Levine, Noam Wies, Giuseppe Carleo, Amnon Shashua","label":"Sharir","yr":"2020","g":2,"x":-82.0,"y":-124,"r":28,"importance":4,"summary":"How can a sampler avoid getting stuck in one magnetisation sector? The network predicts the conditional probability of each spin in sequence, generating independent configurations directly. On a 12 × 12 Ising lattice, the samples covered both magnetisation directions and the mean total magnetisation was close to the expected value of zero.","note":"Independence applies to complete configurations. Within a configuration, each new spin can depend on those already drawn.","where":"arXiv v3, pp. 3–4, Fig. 2","source":"https://arxiv.org/pdf/1902.04057v3","reason":"This direct sampling method provides a useful reference for comparing sampling strategies.","keywords":[],"doi":"","arxiv":"1902.04057"},{"id":"hibat2020","title":"Recurrent neural network wave functions","by":"Mohamed Hibat-Allah, Martin Ganahl, Lauren E. Hayward, Roger G. Melko, Juan Carrasquilla","label":"Hibat-Allah","yr":"2020","g":2,"x":-164.0,"y":0,"r":28,"importance":4,"summary":"Can a recurrent neural network preserve long-range correlations while generating one spin at a time? The network carries information about earlier spins through its hidden state. On a critical Ising chain, its spin correlations and entanglement entropy agreed with density matrix renormalisation group calculations.","note":"Figure 3(c) compares entanglement entropy for chains of 20 and 80 spins. Enforcing parity symmetry further improved accuracy on the longer chain.","where":"arXiv v4, pp. 5–6, Fig. 3","source":"https://arxiv.org/pdf/2002.02973v4","reason":"The recurrent wave function gives later studies a concrete model for comparison.","keywords":[],"doi":"","arxiv":"2002.02973"},{"id":"wu2023","title":"From tensor-network quantum states to tensorial recurrent neural networks","by":"Dian Wu, Riccardo Rossi, Filippo Vicentini, Giuseppe Carleo","label":"Wu","yr":"2023","g":2,"x":-82.0,"y":124,"r":23,"importance":3,"summary":"What does a recurrent network remember in tensor network terms? The authors show how a recurrent network can represent a one-dimensional matrix product state exactly. They extend the memory update to two dimensions and report comparable energy accuracy at much smaller bond dimensions for a square-lattice antiferromagnet.","note":"Bond dimension counts the states an index can carry between tensors. The one-dimensional construction is exact. The evidence for performance in two dimensions comes from numerical comparisons.","where":"arXiv v2, Fig. 1 and Sections VI–VII","source":"https://arxiv.org/pdf/2206.12363v2","reason":"This paper connects the memory of a recurrent network to the structure of a tensor network.","keywords":[],"doi":"","arxiv":"2206.12363"},{"id":"choo2019","title":"Two-dimensional frustrated J1-J2 model studied with neural network quantum states","by":"Kenny Choo, Titus Neupert, Giuseppe Carleo","label":"Choo","yr":"2019","g":3,"x":82.0,"y":124,"r":23,"importance":3,"summary":"When competing interactions favour incompatible spin patterns, where does a neural network struggle most? The authors compared a convolutional network with exact results on a 6 × 6 square lattice. Among the couplings tested, the largest relative ground-state energy error occurred at J₂/J₁ = 0.55.","note":"The authors discuss how an initial choice of signs might bias training and how the absence of exact spin-rotation symmetry might affect the result.","where":"arXiv v1, pp. 4–5, Fig. 2(a)","source":"https://arxiv.org/pdf/1903.06713v1","reason":"The square lattice provides a numerical benchmark for frustrated magnets.","keywords":[],"doi":"","arxiv":"1903.06713"},{"id":"westerhout2020","title":"Generalization properties of neural network approximations to frustrated magnet ground states","by":"Tom Westerhout, Nikita Astrakhantsev, Konstantin S. Tikhonov, Mikhail I. Katsnelson, Andrey A. Bagrov","label":"Westerhout","yr":"2020","g":3,"x":246.0,"y":-124,"r":23,"importance":3,"summary":"Can a network infer unseen wave function coefficients from a small known subset? On a strongly frustrated kagome lattice, the network struggled to predict signs even when given the exact magnitudes. With the signs supplied, it predicted the magnitudes much more accurately.","note":"Each curve in Fig. 5 holds one part of the coefficients fixed. The vertical axis measures state overlap, so configurations with small coefficients contribute little to the score.","where":"arXiv v3, pp. 5–6, Fig. 5","source":"https://arxiv.org/pdf/1907.08186v3","reason":"The supervised learning experiment isolates the difficulty of predicting signs.","keywords":[],"doi":"","arxiv":"1907.08186"},{"id":"bukov2021","title":"Learning the ground state of a non-stoquastic quantum Hamiltonian in a rugged neural network landscape","by":"Marin Bukov, Markus Schmitt, Maxime Dupont","label":"Bukov","yr":"2021","g":3,"x":82.0,"y":-124,"r":28,"importance":4,"summary":"Does sampling noise explain why training stalls at high energy? On a frustrated 6 × 6 square lattice, the authors summed over every configuration in the target symmetry sector. Removing sampling noise barely changed the lowest energy reached, pointing to another source of error in this example.","note":"Figure 9 increases the sample count. Figure 10 tests the limiting case by exact summation. Both use a next-nearest to nearest-neighbour coupling ratio of 0.5.","where":"arXiv v3, Section 5.2, Figs. 9–10","source":"https://arxiv.org/pdf/2011.11214v3","reason":"Exact summation isolates sampling error and helps identify what limits optimisation.","keywords":[],"doi":"","arxiv":"2011.11214"},{"id":"czischek2022","title":"Data-Enhanced Variational Monte Carlo Simulations for Rydberg Atom Arrays","by":"Stefanie Czischek, M. Schuyler Moss, Matthew Radzihovsky, Ejaaz Merali, Roger G. Melko","label":"Czischek","yr":"2022","g":2,"x":-246.0,"y":-124,"r":23,"importance":3,"summary":"Can a small set of measurements speed up the search for a ground state? On a 16 × 16 Rydberg atom array, training on 1,000 simulated measurements alone led to overfitting. Using them for pretraining before minimising the energy substantially reduced the iterations needed to reach a target accuracy.","note":"Figure 3(c) counts iterations until the mean energy density error first reaches a threshold. Elapsed time also depends on the cost per iteration.","where":"arXiv v2, Section IV, Fig. 3","source":"https://arxiv.org/pdf/2203.04988v2","reason":"The same benchmark tests how measurement data can help variational optimisation.","keywords":[],"doi":"","arxiv":"2203.04988"}],"edges":[{"a":"deng2017","b":"carleo2017","t":"cite","short":"Limiting the range of connections","txt":"Deng et al. study the restricted Boltzmann machine used by Carleo and Troyer. They ask which connections cross a subsystem boundary and can therefore contribute to entanglement across it.","ref":"Deng, arXiv v3, Theorem 1, Ref. [22]"},{"a":"chen2018","b":"carleo2017","t":"cite","short":"A tensor representation of the wave function","txt":"Chen et al. identify visible units with physical variables and hidden units with auxiliary variables. This lets them analyse the restricted Boltzmann machine used by Carleo and Troyer as a tensor network.","ref":"Chen, arXiv v2, pp. 2 and 4, Ref. [17]"},{"a":"chen2018","b":"deng2017","t":"cite","short":"The cost of connections across a cut","txt":"Deng et al. ask how much entanglement connections across a cut can carry. Chen et al. ask how much the bond dimension of a matrix product state must grow to accommodate those connections.","ref":"Chen, arXiv v2, Fig. 2, Algorithm 1, Ref. [83]"},{"a":"sun2022","b":"deng2017","t":"cite","short":"Revisiting spectral statistics","txt":"Deng et al. report approximately Poissonian level spacings in the entanglement spectra of random networks. Sun et al. reproduce this observation and show how mixing symmetry sectors can affect the interpretation.","ref":"Sun, arXiv v2, p. 12, Fig. 12, Ref. [27]"},{"a":"sharir2020","b":"carleo2017","t":"cite","short":"Sampling configurations directly","txt":"Sharir et al. retain the variational search for low-energy states and draw configurations directly from a sequence of conditional probabilities. Their bibliography lists the same paper twice. The map counts it once.","ref":"Sharir, arXiv v3, pp. 4–5, Refs. [7] and [27]"},{"a":"hibat2020","b":"sharir2020","t":"cite","short":"Generating one spin at a time","txt":"Sharir et al. use an autoregressive factorisation for direct sampling. Hibat-Allah et al. use recurrent memory to encode earlier spins and predict the conditional probability of the next one.","ref":"Hibat-Allah, arXiv v4, Fig. 1(c), Ref. [56]"},{"a":"hibat2020","b":"carleo2017","t":"cite","short":"A recurrent neural wave function","txt":"Carleo and Troyer use a restricted Boltzmann machine. Hibat-Allah et al. use a recurrent network and test it against spin correlations and entanglement entropy on a critical Ising chain.","ref":"Hibat-Allah, arXiv v4, Fig. 3, Ref. [9]"},{"a":"wu2023","b":"chen2018","t":"cite","short":"Converting between network representations","txt":"Chen et al. convert a restricted Boltzmann machine into a tensor network. Wu et al. start from a matrix product state and construct a recurrent network. The architectures and the direction of conversion differ.","ref":"Wu, arXiv v2, Fig. 1, Section VII, Ref. [31]"},{"a":"wu2023","b":"hibat2020","t":"cite","short":"What the memory vector stores","txt":"Wu et al. build on recurrent encoding of earlier spins. They show that contracting the preceding tensors of a matrix product state gives a vector that can serve directly as the recurrent memory.","ref":"Wu, arXiv v2, p. 2, Fig. 1, Ref. [37]"},{"a":"choo2019","b":"carleo2017","t":"cite","short":"Adding competing interactions","txt":"Choo et al. apply neural ground-state search to a square-lattice magnet with next-nearest-neighbour interactions. They compare with exact results to identify the coupling strengths at which energy estimates deteriorate.","ref":"Choo, arXiv v1, Fig. 2(a), Ref. [13]"},{"a":"westerhout2020","b":"choo2019","t":"cite","short":"Can the network learn signs?","txt":"Choo et al. find larger energy errors when the initial signs differ substantially from the true ones. Westerhout et al. learn magnitudes and signs separately to test sign prediction in isolation.","ref":"Westerhout, arXiv v3, Fig. 5, Ref. [37]"},{"a":"bukov2021","b":"choo2019","t":"cite","short":"Tracing the energy error on a square lattice","txt":"For the frustrated square lattice studied by Choo et al., Bukov et al. set the coupling ratio to 0.5. They increase the sample count and then sum exactly to isolate the effect of sampling error.","ref":"Bukov, arXiv v3, Section 5.2, Figs. 9–10, Ref. [61]"},{"a":"bukov2021","b":"westerhout2020","t":"cite","short":"Learning magnitude and phase separately","txt":"Westerhout et al. test prediction with known coefficients. During energy minimisation, Bukov et al. fix either the exact signs or the exact amplitudes and ask whether training then reaches the ground state.","ref":"Bukov, arXiv v3, Section 5.1, Fig. 8, Ref. [63]"},{"a":"bukov2021","b":"carleo2017","t":"cite","short":"Testing variational training","txt":"Carleo and Troyer minimise energy with a neural network. Bukov et al. examine when this procedure stalls in frustrated magnets and test possible sources of training error individually.","ref":"Bukov, arXiv v3, Section 5.2, Ref. [58]"},{"a":"sharir2020","b":"bukov2021","t":"related","short":"Sampling failure or stalled optimisation?","txt":"Direct sampling lets Sharir et al. reach both magnetisation sectors when local updates get trapped in one. In a different model, Bukov et al. see little improvement even with exact summation. The two failure modes call for different tests.","ref":"Sharir, Fig. 2 and Bukov, Figs. 9–10"},{"a":"sun2022","b":"hibat2020","t":"related","short":"Spin-flip symmetry","txt":"Sun et al. separate levels by spin-flip symmetry before computing spectral statistics. Hibat-Allah et al. impose the symmetry on a trial wave function to improve the entropy estimate on a long chain. Symmetry enters the analysis in one case and the model in the other.","ref":"Sun, p. 12, Fig. 12 and Hibat-Allah, p. 6, Fig. 3(c)"},{"a":"deng2017","b":"wu2023","t":"related","short":"Entanglement and boundary size","txt":"Deng et al. prove that short-range connections restrict the entanglement entropy of a restricted Boltzmann machine. Wu et al. design a two-dimensional recurrent network that can represent area-law entanglement. Both relate entanglement to the paths along which information travels.","ref":"Deng, Theorem 1 and Wu, Section VII"},{"a":"sun2022","b":"choo2019","t":"related","short":"What does symmetry change?","txt":"Sun et al. test how spin-flip symmetry affects entanglement level statistics. Choo et al. use total spin squared to check rotational symmetry. One test concerns the grouping of levels, the other checks for contributions from other spin sectors.","ref":"Sun, p. 12, Fig. 12 and Choo, p. 5, Fig. 3(c)"},{"a":"czischek2022","b":"hibat2020","t":"cite","short":"Recurrent networks for atom arrays","txt":"Czischek et al. use the recurrent wave function studied by Hibat-Allah et al. to describe the occupation of each site in a Rydberg atom array.","ref":"Czischek, arXiv v2, p. 1, Ref. [23]"},{"a":"czischek2022","b":"bukov2021","t":"cite","short":"Why training can converge slowly","txt":"Czischek et al. cite Bukov et al. when discussing slow convergence in variational optimisation. They then use simulated measurements to give the optimiser a better starting point.","ref":"Czischek, arXiv v2, p. 1, Section IV, Ref. [35]"},{"a":"czischek2022","b":"westerhout2020","t":"cite","short":"What information helps training?","txt":"Czischek et al. cite Westerhout et al. on the challenges of training neural wave functions. They test whether a small amount of measurement data can improve the initial network parameters.","ref":"Czischek, arXiv v2, p. 1, Section IV, Ref. [36]"},{"a":"czischek2022","b":"carleo2017","t":"cite","short":"Pretraining before energy minimisation","txt":"Carleo and Troyer train a neural wave function by minimising the energy of a Hamiltonian. Czischek et al. first train on simulated measurements, then switch to energy minimisation.","ref":"Czischek, arXiv v2, p. 1, Section IV, Ref. [19]"},{"a":"hibat2020","b":"czischek2022","t":"related","short":"One architecture, two training objectives","txt":"Hibat-Allah et al. ask whether a trained recurrent network reproduces spin correlations. Czischek et al. use the same type of network, vary when they switch objectives and count the steps needed to reach a target energy accuracy.","ref":"Hibat-Allah, Fig. 3(b–c) and Czischek, Fig. 3(b–c)"},{"a":"sharir2020","b":"czischek2022","t":"related","short":"Where do the samples come from?","txt":"Sharir et al. sample configurations from the current model to estimate its energy. Czischek et al. also fit the network to simulated measurements of the target system before minimising energy. The two sources of samples play different roles in training.","ref":"Sharir, pp. 3–4, Fig. 2 and Czischek, Section IV, Fig. 3"}]}</script>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('literature-map');
+const data=JSON.parse(document.getElementById('graph-data').textContent);
+
+const $=s=>root.querySelector(s),field=$('.field'),svg=$('.surface'),panel=$('.reader'),reader=$('.reading'),tip=$('.hovercard'),menu=$('.results'),search=$('.search input'),jump=$('.jump');
+const NS='http://www.w3.org/2000/svg';
+document.title=$('.title').textContent=data.title;
+$('.title').title=data.title;
+const groups=data.groups;
+const colors=groups.map((_,i)=>i<6?'var(--tint'+(i+1)+')':'light-dark(hsl('+i*137.5+' 58% 44%),hsl('+i*137.5+' 62% 65%))');
+const N=data.nodes,E=data.edges,by=new Map(N.map(n=>[n.id,n]));
+const el=(tag,cl,txt,parent)=>{let e=document.createElement(tag);if(cl)e.className=cl;if(txt!=null)e.textContent=txt;if(parent)parent.append(e);return e};
+function mark(tag,cl,par,att={}){
+ const m=document.createElementNS(NS,tag);m.setAttribute('class',cl);
+ for(const [k,v] of Object.entries(att))m.setAttribute(k,v);
+ par.append(m);return m;
+}
+const connect=(a,b)=>a===b.a?b.b:b.a;
+const showYear=n=>n.yr!=='n.d.'&&!n.label.includes(n.yr);
+const name=n=>n.label+(showYear(n)?' · '+n.yr:'');
+const describe=e=>name(by.get(e.a))+(e.t==='cite'?' → ':' ··· ')+name(by.get(e.b));
+const groupDot=(n,p)=>{const d=el('span','dotKey',null,p);d.style.setProperty('--nc',colors[n.g]);return d};
+const visName=n=>name(n) +' · '+groups[n.g];
+const countLabel=(n,unit)=>n+' '+unit+(n===1?'':'s');
+$('.counter').textContent=countLabel(N.length,'paper')+' · '+countLabel(E.length,'link');
+groups.forEach((s,i)=>{const a=el('span','legkey',null,$('.legend'));groupDot({g:i},a);a.append(s)});
+const order=N.slice().sort((a,b)=>b.r-a.r||a.x-b.x);
+for(let n of N){n.x0=n.x;n.y0=n.y;n.edges=[]}
+const pairId=e=>[e.a,e.b].sort().join('|');
+const buckets=new Map();
+for(const e of E){
+ const k=pairId(e);
+ if(!buckets.has(k))buckets.set(k,[]);
+ buckets.get(k).push(e);
+}
+let linkFilter='all';
+const enabled=e=>linkFilter==='all'||linkFilter===e.t;
+for(const [i,e] of E.entries()){
+ e.i=i;e.left=by.get(e.a);e.right=by.get(e.b);
+ e.left.edges.push(e);e.right.edges.push(e);
+ e.path=mark('path','netPath'+(e.t==='related'?' indirect':''),$('.paths'));
+ e.hit=mark('path','hotPath cursor-interaction',$('.hits'),{'data-edge':i,'aria-label':describe(e)+' '+e.short});
+
+}
+for(const n of [...order].reverse()){
+ const p=mark('g','nPoint cursor-interaction',$('.points'),{'data-key':n.id,'aria-label':visName(n)});
+ p.style.setProperty('--nc',colors[n.g]); n.p=p;
+
+ n.f=mark('circle','focusMark',p);n.c=mark('circle','circleMark',p);
+ n.touch=mark('circle','',p,{fill:'transparent'});
+ n.l=mark('g','nLabel cursor-interaction',$('.labels'),{'data-key':n.id});
+ n.bg=mark('rect','tagBack',n.l,{rx:4});
+ n.t=mark('text','tagText',n.l,{'text-anchor':'middle'});
+ n.search=[n.id,n.yr,n.by,n.title,n.label,groups[n.g],n.summary,n.note,n.doi,n.arxiv,...n.keywords].join(' ').toLowerCase();
+}
+for(const n of N.slice().sort((a,b)=>name(a).localeCompare(name(b)))){
+ const option=el('option','',name(n),jump);option.value=n.id;
+}
+const fine=matchMedia('(pointer:fine)');
+const clamp=(n,l,h)=>Math.max(l,Math.min(n,h)), hyp=Math.hypot;
+let width=0,height=0,base=1,z=1,cx=0,cy=0,chosen=null,hover=null,history=[],fitted=true,renderID=0;
+let moved=new Set(),lastsize=0,restoreLater=null;
+function xyz(item){
+ if(item.k){const a=by.get(item.k);return [a.x,a.y]}
+ const e=E[item.e];return [(e.left.x+e.right.x)/2,(e.left.y+e.right.y)/2];
+}
+let rotated=false,fx=1,fy=1;
+const vecX=(x,y)=>(rotated?-y:x)*fx,vecY=(x,y)=>(rotated?x:y)*fy;
+const worldX=(x,y)=>rotated?y/fy:x/fx,worldY=(x,y)=>rotated?-x/fx:y/fy;
+const toX=(x,y)=>vecX(x-cx,y-cy)*base*z+width/2,toY=(x,y)=>vecY(x-cx,y-cy)*base*z+height/2;
+function fit(){
+ const ext=[Math.min(...N.map(n=>n.x-n.r)),Math.min(...N.map(n=>n.y-n.r)),Math.max(...N.map(n=>n.x+n.r)),Math.max(...N.map(n=>n.y+n.r))];
+ // Curved paths between two outer papers can extend past both nodes.
+ for(const e of E){
+  for(const t of [.25,.5,.75]){
+   const x=e.left.x*(1-t)+e.right.x*t+2*t*(1-t)*e.ox;
+   const y=e.left.y*(1-t)+e.right.y*t+2*t*(1-t)*e.oy;
+   ext[0]=Math.min(ext[0],x);ext[1]=Math.min(ext[1],y);
+   ext[2]=Math.max(ext[2],x);ext[3]=Math.max(ext[3],y);
+  }
+ }
+ cx=(ext[0]+ext[2])/2;cy=(ext[1]+ext[3])/2;
+ rotated=width<height*.95;
+ const pad=Math.min(146,height*.27);
+ const spanX=ext[2]-ext[0],spanY=ext[3]-ext[1];
+ const sx=(width-Math.min(width*.19,180))/(rotated?spanY:spanX),sy=(height-pad)/(rotated?spanX:spanY);
+ base=Math.max(.001,Math.min(1.65,sx,sy));
+ fx=clamp(sx/base,1,1.28);fy=clamp(sy/base,1,1.38);
+ z=1;fitted=true;
+}
+function size(){
+ const w=field.clientWidth;
+ const h=field.clientHeight;
+ if(!w||!h||width===w&&height===h)return;
+ width=w;height=h;svg.style.height=h+'px';svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ if(fitted||(!chosen&&Math.abs(z-1)<.0001&&((width<height*.95)!==rotated)))fit();
+ if(restoreLater){const fn=restoreLater;restoreLater=null;fn()}
+ paint();
+}
+function zoom(f,x=width/2,y=height/2){
+ const old=z;z=clamp(z*f,.28,Math.max(6,4/base));fitted=false;
+ cx+=worldX(x-width/2,y-height/2)*(1/old-1/z)/base;cy+=worldY(x-width/2,y-height/2)*(1/old-1/z)/base;
+ hideHover();draw();
+}
+function curve(e){
+ const a=e.left,b=e.right,dx=b.x-a.x,dy=b.y-a.y,L=hyp(dx,dy)||1;
+ const nx=-dy/L,ny=dx/L;
+ const others=[];
+ for(const n of N){
+  if(n===a||n===b)continue;
+  let t=((n.x-a.x)*dx+(n.y-a.y)*dy)/(L*L);
+  if(t<.01||t>.99)continue;
+  const D=(n.x-a.x)*nx+(n.y-a.y)*ny;
+  if(Math.abs(D)<240)others.push([t,D,n.r+8]);
+ }
+ let best=Infinity,bend=0,mag=Math.min(1,L/250),sign=(e.i%2==0?-1:1);
+ for(const off of [7,-7,0,25,-25,49,-49,78,-78,115,-115,161,-161,213,-213]){
+  let m=off*sign*mag;
+  let cost=Math.abs(m)*.012+(m===0?.4:0);
+  for(const [t,d,r] of others){
+   const gap=Math.abs(d-2*t*(1-t)*m)-r;
+   if(gap<0)cost+=3+(-gap)*.75;
+   else if(gap<13)cost+=(13-gap)*.1;
+  }
+  if(cost<best){best=cost;bend=m}
+ }
+ const pair=buckets.get(pairId(e));
+ if(pair.length>1){
+  const lane=pair.indexOf(e)-(pair.length-1)/2;
+  bend=(a.id<b.id?1:-1)*lane*Math.min(85,L*.57);
+ }
+ e.ox=nx*bend;e.oy=ny*bend;
+}
+const allCurves=()=>E.forEach(curve);allCurves();
+const same=(a,b)=>a&&b&&(a.k?a.k===b.k:a.e===b.e);
+function draw(){if(!renderID)renderID=requestAnimationFrame(()=>{renderID=0;paint()})}
+const widthCanvas=document.createElement('canvas').getContext('2d');
+const textWidth=new Map();
+function measure(s,font,weight){
+ const key=font+'-'+weight+'-'+s;
+ if(!textWidth.has(key)){widthCanvas.font=weight+' '+font+'px "Segoe UI",Inter,system-ui,sans-serif';textWidth.set(key,Math.ceil(widthCanvas.measureText(s).width))}
+ return textWidth.get(key)
+}
+function paint(){
+ if(!width)return;
+ const scale=base*z;
+ const grid=24*Math.pow(2,Math.log2(z)%1);
+ svg.style.backgroundSize=grid+'px '+grid+'px';
+ svg.style.backgroundPosition=(width/2-vecX(cx,cy)*scale)%grid+'px '+(height/2-vecY(cx,cy)*scale)%grid+'px';
+ $('.scale').textContent=Math.round(z*100)+'%';
+ $('.returnlayout').hidden=!moved.size;
+ const current=hover||chosen;
+ const direct=new Set(),near=new Set();
+ if(current){
+  if(current.k){direct.add(current.k);for(const e of by.get(current.k).edges)if(enabled(e))near.add(connect(current.k,e))}
+  else{direct.add(E[current.e].a);direct.add(E[current.e].b)}
+ }
+ for(const n of N){
+  const px=n.px=toX(n.x,n.y),py=n.py=toY(n.x,n.y),r=n.s=Math.max(3.7,n.r*scale);
+  const target=direct.has(n.id),neighbor=near.has(n.id);
+  n.p.setAttribute('transform','translate('+px+' '+py+')');
+  n.c.setAttribute('r',r); n.touch.setAttribute('r',Math.max(fine.matches?8:13,r+2));
+  n.f.style.display=target?'':'none';n.f.setAttribute('r',r+4);
+  n.p.style.opacity=current&&!target&&!neighbor?.22:1;
+  n.l.style.display='none';
+ }
+ const hi=$('.highlight');hi.replaceChildren();
+ const marks=[];
+ for(const e of E){
+  const visible=enabled(e);
+  e.path.style.display=e.hit.style.display=visible?'':'none';
+  if(!visible)continue;
+  const a=e.left,b=e.right,ax=a.px,ay=a.py,bx=b.px,byy=b.py;
+  let qx=(ax+bx)*.5+vecX(e.ox,e.oy)*scale,qy=(ay+byy)*.5+vecY(e.ox,e.oy)*scale;
+  const active=current&&(current.k?(current.k===e.a||current.k===e.b):current.e===e.i);
+  const d='M'+ax+' '+ay+'Q'+qx+' '+qy+' '+bx+' '+byy;
+  e.path.setAttribute('d',d);e.hit.setAttribute('d',d);e.path.style.opacity=current?(active?0:.35):1;
+  if(active){
+   const tint=current.k?colors[by.get(current.k).g]:colors[a.g];
+   const focus=mark('path','netPath'+(e.t==='related'?' indirect':''),hi,{d});
+   focus.style.stroke='color-mix(in srgb,'+tint+' 76%,var(--foreground))';
+   focus.style.strokeWidth=current.k?'1.65':'2.7';focus.style.opacity=current.k?.8:1;
+   }
+  if(e.t==='cite'&&(active||(!current&&N.length<46))){
+    function head(to){
+     const len=hyp(to.px-qx,to.py-qy)||1,ux=(to.px-qx)/len,uy=(to.py-qy)/len;
+     const x=to.px-ux*(to.s+2),y=to.py-uy*(to.s+2);
+     const ptr=mark('path','',hi,{d:'M'+x+' '+y+'l'+(-ux*8-uy*3.4)+' '+(-uy*8+ux*3.4)+'l'+(uy*6.8)+' '+(-ux*6.8)+'Z',fill:active?'var(--foreground)':'var(--hair)','pointer-events':'none'});
+    }
+    head(b)
+   }
+  const steps=clamp(Math.ceil(hyp(ax-bx,ay-byy)/22),3,38);
+  for(let j=1;j<steps;j++){
+   let t=j/steps,l=1-t;
+   marks.push([l*l*ax+2*l*t*qx+t*t*bx,l*l*ay+2*l*t*qy+t*t*byy,1]);
+  }
+ }
+ placeText(current,direct,near,marks,scale);
+}
+function placeText(cur,focus,near,marks,s){
+ const blocks=[],disks=N.filter(n=>n.px+n.s>=0&&n.px-n.s<=width&&n.py+n.s>=0&&n.py-n.s<=height);
+ const pinned=chosen?new Set(chosen.k?[chosen.k]:[E[chosen.e].a,E[chosen.e].b]):new Set();
+ const adjacent=chosen?.k?new Set(by.get(chosen.k).edges.map(e=>connect(chosen.k,e))):new Set();
+ const rank=n=>pinned.has(n.id)?2:adjacent.has(n.id)?1:0;
+ const best=order.slice().sort((a,b)=>rank(b)-rank(a));
+ const threshold=N.length<22?0:s>1.03?0:s>.68?10:s>.49?13:s>.41?16:22;
+ for(const n of best){
+  let x=n.px,y=n.py,r=n.s,important=pinned.has(n.id);
+  if(x+r<0||y+r<0||x-r>width||y-r>height)continue;
+  if(!important&&(!adjacent.has(n.id)&&n.r<threshold ||chosen&&!adjacent.has(n.id)&&n.r<19))continue;
+  const large=n.r>=26,ft=clamp(Math.round((large?15:13)*Math.pow(s,.24)+(important?1:0)),11,17);
+  const bold=large||important?600:450;
+  const compact=s<.46;
+  const text=n.label+(showYear(n)&&(!compact||important)&&(large||s>.68||rank(n)||N.some(m=>n.id!==m.id&&n.label===m.label))?' '+n.yr:'');
+  const w=measure(text,ft,bold)+7,h=ft+5;
+  const candidates=[];
+  for(const [dx,dy] of [[0,1],[0,-1],[1,0],[-1,0],[.82,.79],[-.82,.79],[.82,-.79],[-.82,-.79],[0,1.55],[0,-1.55]]){
+   const tx=x+dx*(r+(important?8:4))+(dx?Math.sign(dx)*w*.5:0);
+   const ty=y+dy*(r+4+h*.5+(important?4:0));
+   const box=[tx-w/2,ty-h/2,tx+w/2,ty+h/2];
+   if(box[0]<1||box[1]<1||box[2]>width-1||box[3]>height-1)continue;
+   if(((box[3]>height-56&&box[2]>width-196)||(box[1]<42&&box[0]<140)))continue;
+   if(blocks.some(b=>b[0]<box[2]+3&&b[2]>box[0]-3&&b[1]<box[3]+1&&b[3]>box[1]-1))continue;
+   if(disks.some(o=>n!==o&&hyp(Math.max(0,Math.abs(tx-o.px)-w*.5),Math.max(0,Math.abs(ty-o.py)-h*.5))<o.s+(compact?1:3)))continue;
+   let cost=Math.abs(dy)>1?6:dx===0?(dy>0?0:1):(dy===0?1.3:2.7);
+   for(const m of marks)if(m[0]>box[0]-2&&m[0]<box[2]+2&&m[1]>box[1]-1&&m[1]<box[3]+1)cost+=m[2]*.9;
+   candidates.push([cost,tx,ty,box]);
+  }
+  if(!candidates.length)continue;
+  const [,tx,ty,b]=candidates.sort((a,b)=>a[0]-b[0])[0];blocks.push(b);
+  n.l.style.display='';n.l.setAttribute('transform','translate('+Math.round(tx)+' '+Math.round(ty)+')');
+  n.bg.setAttribute('width',w);n.bg.setAttribute('height',h);n.bg.setAttribute('x',-w/2);n.bg.setAttribute('y',-h/2);
+  n.t.textContent=text;n.t.setAttribute('font-size',ft);n.t.setAttribute('font-weight',bold);n.t.setAttribute('y',ft*.34);
+  n.l.style.opacity=cur&&!focus.has(n.id)&&!near.has(n.id)?.34:1;
+  n.t.style.fill=focus.has(n.id)?'var(--foreground)':large||near.has(n.id)?'var(--foreground)':'var(--dull)';
+ }
+}
+
+function relButton(parent,n,go,small){
+ const row=el('div','relentry',null,parent);
+ const b=el('button','btn btn-block',null,row);b.type='button';b.onclick=go;
+ groupDot(n,b);
+ const s=el('span','relLab',null,b);
+ el('strong','',name(n),s);
+ el('span','text-muted mini',' '+small,s);
+ el('span','text-muted','›',b).setAttribute('aria-hidden','true');
+}
+const sect=()=>el('section','section',null,reader);
+function external(p,n,label){
+ const link=el(n.source?'a':'span','evidenceLink',label+(n.source?' ↗':''),p);
+ if(n.source){
+  link.href=n.source;link.target='_blank';link.rel='noopener noreferrer';link.referrerPolicy='no-referrer';
+ }
+}
+function summaryFor(p,n){
+ el('p','abstractText',n.summary,p);
+ external(p,n,'Source · '+n.where);
+}
+function noteView(n){
+ const tag=$('.paneltag');tag.replaceChildren();
+ groupDot(n,tag);tag.append(' '+groups[n.g]+' · Importance '+n.importance+'/5');
+ el('h3','readtitle',n.title,reader);
+ el('div','aux',n.by+' · '+n.yr,reader);
+ const body=sect();
+ el('h4','noteHead','Question and findings',body);
+ summaryFor(body,n);
+ const notes=sect();
+ el('h4','noteHead','Reading notes',notes);
+ el('p','noteP',n.note,notes);
+ if(n.reason)el('div','aux','Why read it? '+n.reason,notes);
+ const nearby=sect();
+ const edges=n.edges.slice().sort((a,b)=>a.t.localeCompare(b.t)||by.get(connect(n.id,b)).r-by.get(connect(n.id,a)).r);
+ el('h4','noteHead','Connections · '+edges.length,nearby);
+ if(!edges.length)el('p','aux','No verified connections yet.',nearby);
+ for(const e of edges){
+  const other=by.get(connect(n.id,e));
+  const prefix=e.t==='related'?'Related':e.a===n.id?'Cites':'Cited by';
+  relButton(nearby,other,()=>select({e:e.i}),prefix+' · '+e.short);
+ }
+}
+function edgeView(e){
+ const cite=e.t==='cite';
+ $('.paneltag').textContent=cite?'Direct citation':'Thematic link';
+ el('h3','readtitle',e.short,reader);
+ const endpoints=el('div','section pathNames',null,reader);
+ relButton(endpoints,e.left,()=>select({k:e.a}),groups[e.left.g]);
+ el('div','mini text-muted',cite?'↓ cites':'┆ compared with',endpoints);
+ relButton(endpoints,e.right,()=>select({k:e.b}),groups[e.right.g]);
+ const why=sect();
+ el('h4','noteHead',cite?'How the paper is cited':'What connects these papers?',why);
+ el('p','noteP',e.txt,why);
+ el('div','aux','Evidence · '+e.ref,why);
+ for(const other of buckets.get(pairId(e))){
+  if(other!==e){
+   const btn=el('button','btn btn-block', (other.t==='related'?'Thematic link':cite?'Reverse citation':'Direct citation')+' · '+other.short+' →',sect());
+   btn.type='button';btn.onclick=()=>select({e:other.i});
+  }
+ }
+ for(const n of [e.left,e.right]){
+  const ref=sect();el('div','mini text-muted',name(n),ref);
+  external(ref,n,n.title);
+ }
+}
+function setFilter(kind){
+ linkFilter=kind;
+ for(const b of root.querySelectorAll('.filter'))b.setAttribute('aria-pressed',String(b.dataset.kind===kind));
+ if(chosen?.e!=null&&!enabled(E[chosen.e]))exit();
+ hideHover();draw();
+}
+for(const btn of root.querySelectorAll('.filter')){
+ const kind=btn.dataset.kind;
+ if(kind!=='all')btn.querySelector('span').textContent=E.filter(e=>e.t===kind).length;
+ btn.onclick=()=>setFilter(kind);
+}
+
+function details(){
+ panel.hidden=!chosen;
+ if(!chosen){jump.value='';reader.replaceChildren();return}
+ reader.replaceChildren();$('.back').hidden=!history.length;
+ if(chosen.k){const n=by.get(chosen.k);jump.value=chosen.k;noteView(n);$('.live').textContent=visName(n)}
+ else{jump.value='';const e=E[chosen.e];edgeView(e);$('.live').textContent=describe(e)+' '+e.short}
+ panel.scrollTop=0;
+}
+let previous=null;
+function snapshot(){return {fitted,cx,cy,z,base,fx,fy,rotated}}
+function moveTo(item,auto){
+ if(fitted&&N.length<32&&width>=490)return;
+ const [x,y]=xyz(item);
+ const margin=Math.min(width,height)*.19;
+ if(auto||toX(x,y)<margin||toX(x,y)>width-margin||toY(x,y)<margin||toY(x,y)>height-margin){cx=x;cy=y;fitted=false}
+ if(item.k&&width<540){cx=x;cy=y;fitted=false;z=Math.max(z,.61/base)}
+ if(!item.k){
+  const e=E[item.e],a=e.left,b=e.right;
+  const lim=Math.min((width-40)/(Math.abs(vecX(a.x-b.x,a.y-b.y))+a.r+b.r+16),(height-40)/(Math.abs(vecY(a.x-b.x,a.y-b.y))+a.r+b.r+16));
+  if(base*z>lim){z=Math.max(.05,lim/base);cx=x;cy=y;fitted=false}
+ }
+}
+function select(item,go=false,back=false){
+ if(chosen&&!same(chosen,item)&&!back)history.push(chosen);
+ if(!chosen)previous=snapshot();
+ if(item.e!=null&&!enabled(E[item.e]))setFilter('all');
+ chosen=item;hideHover();closeMenu();$('.scopeInfo').open=false;
+ details();size();moveTo(item,go||back);
+ draw();persist();
+}
+function exit(){
+ if(!chosen)return;
+ chosen=null;history=[];hideHover();details();
+ if(previous){({cx,cy,z,base,fitted,fx,fy,rotated}=previous);previous=null}
+ size();if(fitted)fit();draw();persist();
+}
+function overview(){
+ exit();fit();hideHover();draw();persist();
+}
+function back(){
+ if(history.length)select(history.pop(),true,true);else exit();
+}
+const stateKey='literature-map:'+location.pathname+'|'+data.title;
+function persist(){
+ const moves=Array.from(moved,k=>{let n=by.get(k);return [k,Math.round(n.x*100)/100,Math.round(n.y*100)/100]});
+ try{localStorage.setItem(stateKey,JSON.stringify({v:1,moves}))}catch{}
+}
+function restore(s){
+ if(!s||s.v!==1||!Array.isArray(s.moves))return;
+ for(const n of N){n.x=n.x0;n.y=n.y0}
+ moved.clear();
+ for(const a of s.moves){
+  if(!Array.isArray(a)||!by.has(a[0])||!Number.isFinite(a[1])||!Number.isFinite(a[2]))continue;
+  const n=by.get(a[0]);n.x=a[1];n.y=a[2];moved.add(n.id)
+ }
+ allCurves();fit();chosen=null;history=[];previous=null;
+ details();draw();
+}
+function targetAt(t){
+ const n=t.closest('[data-key]');if(n)return {k:n.dataset.key};
+ const e=t.closest('[data-edge]');if(e)return {e:Number(e.dataset.edge)};
+ return null
+}
+function point(e){const r=svg.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+function hideHover(){
+ if(hover){hover=null;draw()}
+ tip.hidden=true;
+}
+function preview(event){
+ const item=targetAt(event.target);
+ if(!item){hideHover();return}
+ if(!same(item,hover)){
+  hover=item;draw();tip.replaceChildren();
+  if(item.k){
+   const n=by.get(item.k);
+   el('strong','',name(n),tip);el('span','mini text-muted',groups[n.g]+' · '+countLabel(n.edges.length,'link'),tip);
+  }else{
+   const e=E[item.e];el('strong','',e.short,tip);el('span','mini text-muted',describe(e),tip);
+  }
+  tip.hidden=false;
+ }
+ if(!tip.hidden){
+  const {x,y}=point(event);
+  tip.style.left=clamp(x+16+tip.offsetWidth>width?x-16-tip.offsetWidth:x+16,4,width-tip.offsetWidth-4)+'px';
+  tip.style.top=clamp(y-tip.offsetHeight-12<0?y+18:y-tip.offsetHeight-12,3,height-tip.offsetHeight-4)+'px';
+ }
+}
+const fingers=new Map();
+let gesture=null;
+function pair(){
+ const [a,b]=[...fingers.values()];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,span:Math.max(1,hyp(a.x-b.x,a.y-b.y))};
+}
+svg.addEventListener('pointerdown',e=>{
+ if(e.button!==0&&e.button!==1)return;
+ closeMenu();$('.scopeInfo').open=false;
+ const p=point(e),item=targetAt(e.target);
+ fingers.set(e.pointerId,p);svg.setPointerCapture(e.pointerId);
+ hideHover();
+ if(fingers.size===1){
+  const n=item?.k&&e.button===0?by.get(item.k):null;
+  gesture={item,start:p,n,x:n?.x,y:n?.y,cx,cy,drag:false};
+ }else if(fingers.size===2){
+  gesture={pinch:pair(),drag:true};
+ }
+});
+svg.addEventListener('pointermove',e=>{
+ const p=point(e);
+ if(!fingers.has(e.pointerId)||!gesture){if(!gesture&&e.pointerType!=='touch')preview(e);return}
+ fingers.set(e.pointerId,p);
+ if(fingers.size>=2){
+  const b=pair(),a=gesture.pinch;
+  if(a){
+   cx-=worldX(b.x-a.x,b.y-a.y)/(base*z);cy-=worldY(b.x-a.x,b.y-a.y)/(base*z);
+   zoom(b.span/a.span,b.x,b.y);
+  }
+  gesture.pinch=b;return;
+ }
+ const g=gesture,dx=p.x-g.start.x,dy=p.y-g.start.y;
+ if(!g.drag&&hyp(dx,dy)<(e.pointerType==='touch'?7:4))return;
+ g.drag=true;fitted=false;svg.classList.add('dragging');
+ if(g.n){
+  g.n.x=g.x+worldX(dx,dy)/(base*z);g.n.y=g.y+worldY(dx,dy)/(base*z);moved.add(g.n.id);
+  g.n.edges.forEach(curve);
+ }else{
+  cx=g.cx-worldX(dx,dy)/(base*z);cy=g.cy-worldY(dx,dy)/(base*z);
+ }
+ draw();
+});
+function finish(e){
+ if(!fingers.has(e.pointerId))return;
+ fingers.delete(e.pointerId);
+ if(fingers.size){if(fingers.size===1)gesture={start:[...fingers.values()][0],cx,cy,drag:true};return}
+ svg.classList.remove('dragging');const g=gesture;gesture=null;
+ if(!g)return;
+ if(g.drag&&g.n){allCurves();draw()}
+ if(e.type==='pointerup'&&!g.drag){
+  if(g.item)select(g.item);
+  else exit();
+ }else persist();
+}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])svg.addEventListener(event,finish);
+svg.addEventListener('pointerleave',hideHover);
+let timer;
+svg.addEventListener('wheel',e=>{
+ e.preventDefault();
+ const p=point(e),dv=e.deltaY*(e.deltaMode===1?16:1);
+ if(!dv&&e.deltaX){cx+=worldX(e.deltaX,0)/(base*z);cy+=worldY(e.deltaX,0)/(base*z);fitted=false;draw()}
+ else zoom(Math.exp(-clamp(dv,-160,160)*(e.ctrlKey?.007:.0021)),p.x,p.y);
+ clearTimeout(timer);timer=setTimeout(persist,180)
+},{passive:false});
+$('.more').onclick=()=>{zoom(1.32);persist()};
+$('.less').onclick=()=>{zoom(1/1.32);persist()};
+$('.fit').onclick=overview;
+$('.returnlayout').onclick=()=>{
+ for(const n of N){n.x=n.x0;n.y=n.y0}
+ moved.clear();allCurves();overview()
+};
+$('.shut').onclick=exit;$('.back').onclick=back;
+jump.addEventListener('change',()=>{if(jump.value)select({k:jump.value},true);else exit()});
+function closeMenu(){menu.hidden=true}
+let digestMode=false;
+let openDigestItem=null;
+
+function find(){
+ const words=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const entries=order.filter(n=>words.every(word=>n.search.includes(word)));
+ menu.replaceChildren();menu.hidden=false;
+ if(!entries.length)el('div','text-muted','No matching papers',menu);
+ for(const n of entries){
+  let row=el('button','',null,menu);row.type='button';
+  const top=el('span','nrow',null,row);groupDot(n,top);el('strong','',visName(n),top);
+  el('span','rtitle text-small text-muted',n.title,row);
+  row.onclick=()=>{search.value='';search.blur();if(digestMode)openDigestItem(n);else select({k:n.id},true);closeMenu()};
+ }
+}
+{
+ search.oninput=find;search.onfocus=find;search.onclick=()=>{if(menu.hidden)find()};
+ search.onkeydown=e=>{
+  if(e.key==='Enter'){e.preventDefault();menu.querySelector('button')?.click()}
+  if(e.key==='ArrowDown'){e.preventDefault();menu.querySelector('button')?.focus()}
+ };
+ menu.onkeydown=e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();const next=e.key==='ArrowDown'?e.target.nextElementSibling:e.target.previousElementSibling;
+   if(next)next.focus();else if(e.key==='ArrowUp')search.focus();
+  }
+ };
+ root.addEventListener('focusout',e=>{if(!$('.search').contains(e.relatedTarget))closeMenu()});
+ root.addEventListener('pointerdown',e=>{if(!$('.search').contains(e.target))closeMenu()});
+}
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey)return;
+ if(e.key==='Escape'){
+  if(!menu.hidden){search.value='';closeMenu();search.blur()}
+  else if(digestMode)$('.viewmode').click();
+  else if($('.scopeInfo').open)$('.scopeInfo').open=false;
+  else back();
+  return;
+ }
+ if(e.target.closest('input,select,textarea,button,details,a'))return;
+ if(e.key==='/'){e.preventDefault();search.focus();return}
+ if(digestMode)return;
+ if(['+','=','-'].includes(e.key)){zoom(e.key==='-'?1/1.32:1.32);persist();return}
+ if(e.key==='0'){overview();return}
+ if(e.key.startsWith('Arrow')){
+  e.preventDefault();
+  const dx=((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*62/(base*z);
+  const dy=((e.key==='ArrowDown')-(e.key==='ArrowUp'))*62/(base*z);
+  cx+=worldX(dx,dy);cy+=worldY(dx,dy);
+  fitted=false;hideHover();draw();persist()
+ }
+});
+size();new ResizeObserver(size).observe(field);
+let init;
+try{init=JSON.parse(localStorage.getItem(stateKey))}catch{}
+if(init){if(width)restore(init);else restoreLater=()=>restore(init)}
+if(document.fonts)document.fonts.ready.then(()=>{textWidth.clear();draw()});
+
+{
+ const toggle=el('button','viewmode','Summaries',$('.mast'));
+ toggle.type='button';
+ const digest=el('main','digest',null,root);
+ digest.hidden=true;
+ const frame=el('div','digestFrame',null,digest);
+ const toc=el('nav','digestTOC',null,frame);
+ toc.setAttribute('aria-label','Read by topic');
+ el('div','tocName','Topics',toc);
+ const mobileTOC=el('select','mobileTOC',null,toc);
+ mobileTOC.setAttribute('aria-label','Read by topic');
+ const content=el('div','digestBody',null,frame);
+ const chapters=[],tocLinks=[],articles=new Map();
+ let index=0,active=-1,fromReading=false,pos=0;
+ function scrollToEntry(target){
+  const dy=target.getBoundingClientRect().top-digest.getBoundingClientRect().top;
+  const extra=mobileTOC.offsetWidth?toc.offsetHeight+12:25;
+  digest.scrollTop+=dy-extra;
+  updateTopic();
+ }
+ function updateTopic(){
+  if(!digestMode)return;
+  const header=digest.getBoundingClientRect().top+(mobileTOC.offsetWidth?toc.offsetHeight:0)+52;
+  let i=0;
+  chapters.forEach((chapter,j)=>{if(chapter.getBoundingClientRect().top<=header)i=j});
+  if(digest.scrollTop+digest.clientHeight>=digest.scrollHeight-3)i=chapters.length-1;
+  if(active===i)return;
+  active=i;
+  mobileTOC.value=String(i);
+  tocLinks.forEach((b,j)=>b.setAttribute('aria-current',j===i?'location':'false'));
+ }
+ for(const [i,topic] of groups.entries()){
+  const members=N.filter(n=>n.g===i);
+  const section=el('section','digestGroup',null,content);
+  section.style.setProperty('--nc',colors[i]);
+  chapters.push(section);
+  const b=el('button','topicButton',null,toc);
+  b.type='button';groupDot({g:i},b);b.append(topic);el('span','qty',String(members.length),b);
+  b.onclick=()=>scrollToEntry(section);
+  tocLinks.push(b);
+  el('option','',topic+' ('+members.length+')',mobileTOC).value=i;
+  const heading=el('h2','groupHeading',null,section);
+  groupDot({g:i},heading);heading.append(topic);
+  el('span','qty',countLabel(members.length,'paper'),heading);
+  for(const n of members){
+   const article=el('article','digestItem',null,section);
+   article.dataset.paper=n.id;
+   articles.set(n.id,article);
+   const head=el('div','digestMeta',null,article);
+   el('span','itemNumber',String(++index).padStart(2,'0'),head);
+   el('span','',name(n),head);el('span','sourceType','Importance '+n.importance+'/5',head);
+   const b=el('button','openInMap','View on map →',head);
+   b.type='button';b.setAttribute('aria-label','Show '+visName(n)+' on the map');
+   b.onclick=()=>{
+    show(false);fromReading=true;select({k:n.id},true);
+    $('.shut').focus({preventScroll:true});
+   };
+   el('h3','itemHeading',n.title,article);
+   summaryFor(article,n);
+  }
+ }
+ mobileTOC.onchange=()=>scrollToEntry(chapters[mobileTOC.selectedIndex]);
+ digest.addEventListener('scroll',updateTopic,{passive:true});
+ function show(want){
+  if(want===digestMode)return;
+  closeMenu();hideHover();
+  if(!want)pos=digest.scrollTop;
+  digestMode=want;
+  digest.hidden=!want;
+  $('.workspace').hidden=want;
+  $('.footer').hidden=want;
+  toggle.textContent=want?'Back to map':'Summaries';
+  if(want){
+   digest.scrollTop=pos;
+   if(chosen?.k&&!fromReading)scrollToEntry(articles.get(chosen.k));
+   fromReading=false;
+   updateTopic();
+  }else{size();draw()}
+ }
+ openDigestItem=n=>{
+  const a=articles.get(n.id);
+  scrollToEntry(a);
+  a.querySelector('.openInMap').focus({preventScroll:true});
+ };
+ toggle.onclick=()=>show(!digestMode);
+ if(location.hash==='#summaries')requestAnimationFrame(()=>show(true));
+}
+
+})();
+</script>
+</body>
+</html>

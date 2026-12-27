@@ -1,0 +1,69 @@
+{
+  "papers": [
+    {
+      "id": "czischek2022",
+      "title": "Data-Enhanced Variational Monte Carlo Simulations for Rydberg Atom Arrays",
+      "authors": "Stefanie Czischek, M. Schuyler Moss, Matthew Radzihovsky, Ejaaz Merali, Roger G. Melko",
+      "label": "Czischek",
+      "year": 2022,
+      "topic": "Autoregressive sampling",
+      "importance": 3,
+      "summary": "Can a small set of measurements speed up the search for a ground state? On a 16 × 16 Rydberg atom array, training on 1,000 simulated measurements alone led to overfitting. Using them for pretraining before minimising the energy substantially reduced the iterations needed to reach a target accuracy.",
+      "notes": "Figure 3(c) counts iterations until the mean energy density error first reaches a threshold. Elapsed time also depends on the cost per iteration.",
+      "url": "https://arxiv.org/pdf/2203.04988v2",
+      "source": "arXiv v2, Section IV, Fig. 3",
+      "arxiv": "2203.04988",
+      "reason": "The same benchmark tests how measurement data can help variational optimisation."
+    }
+  ],
+  "links": [
+    {
+      "from": "czischek2022",
+      "to": "hibat2020",
+      "type": "cite",
+      "label": "Recurrent networks for atom arrays",
+      "why": "Czischek et al. use the recurrent wave function studied by Hibat-Allah et al. to describe the occupation of each site in a Rydberg atom array.",
+      "evidence": "Czischek, arXiv v2, p. 1, Ref. [23]"
+    },
+    {
+      "from": "czischek2022",
+      "to": "bukov2021",
+      "type": "cite",
+      "label": "Why training can converge slowly",
+      "why": "Czischek et al. cite Bukov et al. when discussing slow convergence in variational optimisation. They then use simulated measurements to give the optimiser a better starting point.",
+      "evidence": "Czischek, arXiv v2, p. 1, Section IV, Ref. [35]"
+    },
+    {
+      "from": "czischek2022",
+      "to": "westerhout2020",
+      "type": "cite",
+      "label": "What information helps training?",
+      "why": "Czischek et al. cite Westerhout et al. on the challenges of training neural wave functions. They test whether a small amount of measurement data can improve the initial network parameters.",
+      "evidence": "Czischek, arXiv v2, p. 1, Section IV, Ref. [36]"
+    },
+    {
+      "from": "czischek2022",
+      "to": "carleo2017",
+      "type": "cite",
+      "label": "Pretraining before energy minimisation",
+      "why": "Carleo and Troyer train a neural wave function by minimising the energy of a Hamiltonian. Czischek et al. first train on simulated measurements, then switch to energy minimisation.",
+      "evidence": "Czischek, arXiv v2, p. 1, Section IV, Ref. [19]"
+    },
+    {
+      "from": "hibat2020",
+      "to": "czischek2022",
+      "type": "related",
+      "label": "One architecture, two training objectives",
+      "why": "Hibat-Allah et al. ask whether a trained recurrent network reproduces spin correlations. Czischek et al. use the same type of network, vary when they switch objectives and count the steps needed to reach a target energy accuracy.",
+      "evidence": "Hibat-Allah, Fig. 3(b–c) and Czischek, Fig. 3(b–c)"
+    },
+    {
+      "from": "sharir2020",
+      "to": "czischek2022",
+      "type": "related",
+      "label": "Where do the samples come from?",
+      "why": "Sharir et al. sample configurations from the current model to estimate its energy. Czischek et al. also fit the network to simulated measurements of the target system before minimising energy. The two sources of samples play different roles in training.",
+      "evidence": "Sharir, pp. 3–4, Fig. 2 and Czischek, Section IV, Fig. 3"
+    }
+  ]
+}
