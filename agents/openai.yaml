@@ -1,0 +1,4 @@
+interface:
+  display_name: "Literature Map"
+  short_description: "Map citations, compare papers and explore reading notes"
+  default_prompt: "Use $literature-map to add these papers to my collection, check citations and thematic links, and update the map and summaries."
