@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+scratch/
+paper-library/
+inbox/
+*.json.bak
+*.pdf
+*.bib
+/library.*
+/batches/
+.env
+.DS_Store
+Thumbs.db
